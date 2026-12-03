@@ -327,11 +327,11 @@ let DEF=()=>({
  ui:{pair:'PAIR',me:'ME',pair2:'PAIR 2'},
  about:[{k:'ACTIVE',v:'2025 ~'},{k:'LIKES',v:'chess, writing'},{k:'NOTE',v:'slow replies'}],
  photoMode:'classic',photoAll:'',
- pair:{code:'C33 — C39',title:"King's Gambit Accepted",sub:'Kieseritzky Gambit',mv:'1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5',diag:'knight'},
+ pair:{code:'C39',title:"King's Gambit Accepted",sub:'Kieseritzky Gambit',mv:'1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5',diag:'knight'},
  /* page 3: second pair page, same structure as page 2 with its own data */
  p3:{
   photoMode:'split',photoAll:'',
-  pair:{code:'B90 — B99',title:'Sicilian Defence',sub:'Najdorf Variation',mv:'1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6',diag:'a6'},
+  pair:{code:'B90',title:'Sicilian Defence',sub:'Najdorf Variation',mv:'1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6',diag:'a6'},
   bands:{chars:'',guide:'PAIR GUIDE'},
   chars:[{name:'Kai',hn:'Kai',side:'WHITE',photo:''},{name:'Ray',hn:'Ray',side:'BLACK',photo:''}],
   hide:{},
@@ -358,7 +358,9 @@ const CARO=base=>AU_NEW(base,{slug:'1814',pair:{code:'B12',title:'Caro-Kann Defe
 const auFromLegacy=o=>{const a0={slug:'2008',pair:{...o.pair,mv:(o.pair||{}).mv||'1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5'},bands:{chars:(o.bands||{}).chars||'',guide:(o.bands||{}).guide||'PAIR GUIDE'},chars:o.chars,spec:o.spec,guide:o.guide,hide:{guide:!!(o.hide&&o.hide.guide)},photoMode:o.photoMode||'classic',photoAll:o.photoAll||'',blocks:o.b2||[{t:'fx_chars',v:0},{t:'fx_guide',v:0}]};
  const p=o.p3||{};const a1={slug:'1958',...JSON.parse(JSON.stringify(p)),blocks:o.b3||[{t:'fx_chars',v:0},{t:'fx_guide',v:0}]};
  return[a0,a1,CARO(a0)]};
+const ECO1={'C33 — C39':'C39','B90 — B99':'B90'};/* old range codes → the single ECO code */
 const auNorm=a=>{const D=AU_NEW(a);const o={...D,...a,pair:{...D.pair,...(a.pair||{})},bands:{...D.bands,...(a.bands||{})},hide:{...(a.hide||{})}};
+ if(ECO1[o.pair.code])o.pair.code=ECO1[o.pair.code];
  o.chars=[0,1].map(i=>({...D.chars[i],...((a.chars||[])[i]||{})}));if(!Array.isArray(o.spec))o.spec=D.spec;if(!Array.isArray(o.guide))o.guide=D.guide;
  const bl=Array.isArray(a.blocks)?a.blocks.filter(b=>b&&BT[b.t]):[];const have=new Set(bl.map(b=>b.t));o.blocks=[...['fx_chars','fx_guide'].filter(t=>!have.has(t)).map(t=>({t,v:0})),...bl];
  o.slug=String(o.slug||'').replace(/[^A-Za-z0-9_-]/g,'')||'v';return o};

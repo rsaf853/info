@@ -205,6 +205,9 @@ label.av{cursor:pointer}
 .pnm>.c{padding-top:2px;padding-bottom:12px}.pnm .pn{margin-top:9px}.pnm.sp>.c+.c{border-left:0}.pnm.sp>.n{border-right:1px solid var(--line)}.pnm.sp>.c{border-left:0}.pfr.one>.c.pf{grid-column:2/4}.pfr.one .av{aspect-ratio:2/1}
 /* with a picture the cell takes the picture's own shape (no cropping); empty cells keep the placeholder shape */
 .pfr{align-items:start}.pfr .av:has(img),.pfr.one .av:has(img){aspect-ratio:auto;display:block}.pfr .av img{position:static;display:block;width:100%;height:auto}
+.avm{display:none;gap:4px;margin:0 0 10px;flex-wrap:wrap}.edit:not(.prev) .avm{display:flex}.avm .xb.on{background:var(--fg);color:var(--bg)}
+/* profile photo at its own proportions (width stays, height follows the picture) */
+.L .id.nat .av:has(img){height:auto!important;display:block}.L .id.nat .av img{position:static;display:block;width:100%;height:auto}
 .pmc{display:none;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.edit:not(.prev) .pmc{display:flex}.pmc .xb.on{background:var(--fg);color:var(--bg)}
 @media(min-width:760px){.L.pr .dg{width:112px;margin-bottom:16px}.pt .l{font-size:10px}.pt .t{font-size:21px}.pt .s{font-size:12px}}
 
@@ -703,7 +706,7 @@ function pageAll(an){
  if(cur<0){meFX(an);main=blocksHtml(1,1,an)}
  else main=auSection(an,pg);
  const home=cur>=0?' data-home title="Profile"':'';
- return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}">${cur<0?`<div class="id">${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}`:`<div class="vhd"${home}>${AUH.replace('</svg></div>',`</svg>${live()?'':`<span class="dgp">${getp(S,'avatar')?`<img src="${esc(getp(S,'avatar'))}" alt="" draggable="false">`:'PROFILE'}</span>`}</div>`)}</div>`}</aside>${varList(an)}</div>
+ return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}">${cur<0?`${live()?`<div class="avm ctl">${[['0','SQUARE'],['1','ORIGINAL RATIO']].map(([m,n])=>`<button type="button" class="xb${(S.avNat?'1':'0')===m?' on':''}" data-a="avnat" data-m="${m}">${n}</button>`).join('')}</div>`:''}<div class="id${S.avNat?' nat':''}">${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}`:`<div class="vhd"${home}>${AUH.replace('</svg></div>',`</svg>${live()?'':`<span class="dgp">${getp(S,'avatar')?`<img src="${esc(getp(S,'avatar'))}" alt="" draggable="false">`:'PROFILE'}</span>`}</div>`)}</div>`}</aside>${varList(an)}</div>
  <section class="Rt">${main}</section>
  ${foot(an)}</div>`}
 function titleBlock(F,P){
@@ -842,6 +845,7 @@ app.addEventListener('click',e=>{
   else if(a==='hideguide'){if(!confirm('Delete the PAIR GUIDE block? (you can restore it afterwards)'))return;(B.hide=B.hide||{}).guide=true}
   else if(a==='showguide'){(B.hide=B.hide||{}).guide=false}
   else if(a==='pmode')B.photoMode=b.dataset.m;
+  else if(a==='avnat')S.avNat=b.dataset.m==='1';
   else if(a==='diag'){const k=DKEYS.indexOf(B.pair.diag);B.pair.diag=DKEYS[(k+1)%DKEYS.length]}
   else if(a==='ddmode')S.dday.mode=S.dday.mode==='until'?'since':'until';
   else if(a==='auAdd'){const v=AU_NEW(S.au[0]);let k=S.au.length+1;while(S.au.some(x=>x.slug==='v'+k))k++;v.slug='v'+k;S.au.push(v);location.hash='#/'+v.slug;return}

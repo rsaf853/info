@@ -153,7 +153,7 @@ label.av{cursor:pointer}
 /* ---- desktop ---- */
 @media(min-width:760px){
  .eb{padding:9px 40px}
- .W{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:48px;max-width:920px;margin:0 auto;padding:60px 40px 80px;min-height:100vh;align-content:center;align-items:start}
+ .W{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:32px;max-width:920px;margin:0 auto;padding:60px 40px 80px;min-height:100vh;align-content:center;align-items:start}
  .L{position:sticky;top:44px;margin:0}.edit .L{top:64px}
  .L .id{display:block}.L .id .av{width:112px;height:112px;margin-bottom:16px}
  .nm{font-size:28px}
@@ -218,7 +218,7 @@ label.av{cursor:pointer}
 .auh .dgb{margin:0 0 8px}
 .slg{display:none;align-items:baseline;gap:6px;margin-top:10px;font:600 11px var(--sans)}.edit:not(.prev) .slg{display:flex}.slg .k{margin:0}
 @media(min-width:760px){
- .W.vx{grid-template-columns:230px minmax(0,1fr);max-width:980px}
+ .W.vx{grid-template-columns:230px minmax(0,1fr);max-width:1060px}.W.vx.p1{max-width:980px}
  .W.vx .side{position:sticky;top:44px;align-self:start}.edit .W.vx .side{top:64px}
  .W.vx .side>.L{position:static}
  .W.vx .L .id .av{width:144px;height:144px;margin-bottom:18px}.W.vx .hdl{font-size:11.5px;margin-top:7px}
@@ -300,6 +300,32 @@ label.av{cursor:pointer}
 .bx-q3 small,.bx-q4 small,.bx-q5 small,.bx-q6 small{display:block;margin-top:9px;font:600 10px var(--sans);color:var(--mut)}.bx-q4 small{color:inherit;opacity:.55}
 /* attribution: italic, no letter spacing (all quote styles) */
 .bx-q small{letter-spacing:0;font-style:italic;font-size:11px}
+/* DIALOGUE block */
+.bb-dlg{padding:0}
+.blk.frl{border:0;background:none}.edit .blk.frl{outline:1px dashed var(--mut);outline-offset:6px}
+.dph{width:34px;height:34px;flex:none;display:block;overflow:hidden}.dph img{width:100%;height:100%;object-fit:cover;display:block}
+.dph.sm{width:24px;height:24px}
+.dnm{font:700 12px/1.3 var(--sans);letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+.dmsg{display:flex;flex-direction:column;gap:16px;padding:18px 16px 22px}.frl .dmsg{padding:4px 0 8px}
+.drun{display:flex;gap:9px;align-items:flex-end;max-width:84%}.drun.r{margin-left:auto;flex-direction:row-reverse}
+.dlines{display:flex;flex-direction:column;gap:5px;align-items:flex-start}.drun.r .dlines{align-items:flex-end}
+.dlines .dnm{margin-bottom:1px}
+.drun.l .vbub{border:1px solid var(--fg);color:var(--q,#3a3a3a)}.drun.r .vbub{background:var(--fg);color:var(--bg)}
+.drun.r .vbub [contenteditable]{color:var(--bg)}
+.dln{display:flex;flex-direction:column;align-items:inherit;gap:3px}
+.dlog{padding:6px 16px 10px}
+.dlr{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.dlr:last-child{border-bottom:0}
+.dtx{display:flex;flex-direction:column;gap:3px}.dls{color:var(--q,#3a3a3a);font-size:12.5px;line-height:1.6}
+.dscr{display:grid;grid-template-columns:110px 1fr;column-gap:18px;row-gap:10px;align-items:start;padding:4px 0}
+.dwho{display:flex;gap:8px;align-items:center;font:700 12px/1.3 var(--sans);letter-spacing:-.03em;min-height:20px}
+.dscr .dls{font-size:13px;line-height:1.65;padding-top:1px}
+.dlh{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px dashed var(--line)}
+.dlhs{display:flex;gap:10px;align-items:flex-end}.dlhs.r{flex-direction:row-reverse;text-align:right}
+.dlhn{display:flex;flex-direction:column;gap:4px;font:800 15px/1.1 var(--sans)}.dlhs.r .dlhn{align-items:flex-end}.dlhn .xb{font:600 8px var(--sans);letter-spacing:.1em;padding:1px 5px}
+.dsq{width:56px;flex:none}.dsq .av{width:56px!important;height:56px!important;aspect-ratio:1/1}.dsq .av img{object-fit:cover;width:100%;height:100%}.dsq .av:has(img){aspect-ratio:1/1}.dsq .av .upl{font-size:7px}
+.frl .dlh{padding:0 0 12px}.frl .vadd{padding:8px 0 0}.edit .blk.frl{padding:26px 12px 12px}
+.dln{flex-direction:row;align-items:center;gap:6px}.drun.r .dln{flex-direction:row-reverse}.dlc .xb{padding:0 4px;font-size:9px}
+@media(max-width:759px){.drun{max-width:94%}.dscr{grid-template-columns:1fr;row-gap:2px}.dwho:empty{display:none}.dscr .dwho{margin-top:10px}.dscr .dwho:first-child{margin-top:0}}
 /* COMMENTS: head on/off switch (edit mode) */
 .vhctl{display:flex;justify-content:flex-end;padding:8px 10px 0}.vhctl .xb{font:600 9px var(--sans);letter-spacing:.1em;padding:2px 8px}.vhctl .xb.on{background:var(--fg);color:var(--bg)}
 /* COMMENTS chat styles */
@@ -519,6 +545,7 @@ const BT={
  pair:{n:'IMAGE PAIR',d:'two pictures',v:['SQUARE','WIDE'],band:'PICTURES',mk:()=>({a:{src:'',srcD:'',cap:''},b:{src:'',srcD:'',cap:''}})},
  links:{n:'LINKS',d:'where to go',v:['ROWS','BUTTONS'],band:'LINKS',mk:()=>({rows:[{t:'Label',u:'https://'}]})},
  voices:{n:'COMMENTS',d:'what others say about each of the two',v:['RAIL','NAME TAG','KEY · VALUE','BYLINE','SMALL PHOTO','CHAT · NAMES','CHAT · PHOTOS','CHAT · LEGEND'],band:'COMMENTS',mk:()=>({a:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]},b:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]}})},
+ dlg:{n:'DIALOGUE',d:'the two characters talking to each other',v:['MESSENGER','CHAT LOG','SCRIPT','FLOATING'],band:'DIALOGUE',mk:()=>({a:{name:'',photo:''},b:{name:'',photo:''},rows:[{a:0,s:'You came back early.'},{a:1,s:'The roads were empty.'}]})},
  chars:{n:'CHARACTERS',d:'compare table of the two characters',v:['COMPARE TABLE'],band:'CHARACTERS',mk:()=>({})},
  fx_dday:{n:'D-DAY',fx:1,band:'D-DAY',v:['-'],mk:()=>({})},
  fx_about:{n:'ABOUT',fx:1,band:'ABOUT',v:['-'],mk:()=>({})},
@@ -526,7 +553,9 @@ const BT={
  fx_guide:{n:'PAIR GUIDE',fx:1,band:'PAIR GUIDE',v:['-'],mk:()=>({})},
  div:{n:'DIVIDER',d:'rules and space',v:['HAIRLINE','THICK','CHECKER','SPACE'],band:null,mk:()=>({})}
 };
-const noBand=b=>b.t==='image'&&!(b.v||0);
+const noBand=b=>b.t==='image'&&!(b.v||0)||frameless(b);
+/* dialogue SCRIPT and FLOATING sit on the page with no frame and no band */
+const frameless=b=>b.t==='dlg'&&(b.v||0)>=2;
 const fxHidden=(b,h)=>!!(h&&((b.t==='fx_about'&&h.about)||(b.t==='fx_guide'&&h.guide)));
 let FXR={};
 const fxTools=(pg,i,b,n)=>`<div class="bxtb ctl"><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="-1"')} title="Move up" ${i===0?'disabled':''}>↑</button><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="1"')} title="Move down" ${i===n-1?'disabled':''}>↓</button>${b.t==='fx_about'||b.t==='fx_guide'?`<i class="sp"></i><button type="button" data-a="${b.t==='fx_about'?'hideabout':'hideguide'}" title="Delete block">✕</button>`:''}</div>`;
@@ -547,6 +576,20 @@ function blockBody(pg,i,b){const P=`${BP(pg)}.${i}.d.`,d=b.d||{},L=live(),v=b.v|
  case 'kv':{const rows=d.rows||[];
   if(v===1)return`<div class="bx-kvg">${rows.map((r,k)=>`<div><span class="bk">${T(P+`rows.${k}.k`,'','span','KEY')}</span><b>${T(P+`rows.${k}.v`,'','span','value')}</b>${rowCtl(rows,k)}</div>`).join('')}</div>${addRow('ADD ROW')}`;
   return`<dl class="bx-kv">${rows.map((r,k)=>`<div class="r"><dt>${T(P+`rows.${k}.k`,'','span','KEY')}</dt><dd>${T(P+`rows.${k}.v`,'','span','value')}${rowCtl(rows,k)}</dd></div>`).join('')}</dl>${addRow('ADD ROW')}`}
+ case 'dlg':{/* two characters talking; consecutive lines from one speaker form a run that shows its photo (if any) and name once */
+  const X=pg>=10?PB(pg):(S.au[0]||S),C=X.chars||[],rows=d.rows||[],K=['a','b'];
+  const nm=w=>esc((d[K[w]]||{}).name||(C[w]||{}).name||(w?'Right':'Left')),pu=w=>(d[K[w]]||{}).photo||'';
+  const ph=(w,cl='')=>pu(w)?`<span class="dph${cl}"><img src="${esc(pu(w))}" alt="" draggable="false"></span>`:'';
+  const ctl=j=>L?`<span class="ctl bxrc dlc"><button type="button" class="xb" data-bk="dsw" ${bAttr(pg,i,` data-r="${j}"`)} title="Other speaker">⇄</button><button type="button" class="xb" data-bk="rmv" ${bAttr(pg,i,` data-r="${j}" data-d="-1"`)} ${j===0?'disabled':''}>↑</button><button type="button" class="xb" data-bk="rmv" ${bAttr(pg,i,` data-r="${j}" data-d="1"`)} ${j===rows.length-1?'disabled':''}>↓</button><button type="button" class="xb" data-bk="rdel" ${bAttr(pg,i,` data-r="${j}"`)}>×</button></span>`:'';
+  const say=j=>T(P+`rows.${j}.s`,'','span','Say something.');
+  const runs=[];rows.forEach((r,j)=>{const w=r.a?1:0,u=runs[runs.length-1];u&&u.w===w?u.j.push(j):runs.push({w,j:[j]})});
+  const head=L?`<div class="dlh">${K.map((k,w)=>`<div class="dlhs${w?' r':''}"><div class="vcp dsq">${photo(P+k+'.photo','PHOTO')}</div><div class="dlhn">${T(P+k+'.name','','span',(C[w]||{}).name||'Name')}${pu(w)?`<button type="button" class="xb" data-bk="dnp" data-s="${k}" ${bAttr(pg,i)}>NO PHOTO</button>`:''}</div></div>`).join('')}</div>`:'';
+  const adds=L?`<div class="vadd"><button type="button" class="addb" data-bk="radd" ${bAttr(pg,i,' data-w="0"')}>+ ${nm(0).toUpperCase()}</button><button type="button" class="addb" data-bk="radd" ${bAttr(pg,i,' data-w="1"')}>+ ${nm(1).toUpperCase()}</button></div>`:'';
+  let body;
+  if(v===1)body=`<div class="dlog">${runs.map(u=>`<div class="dlr">${ph(u.w)}<div class="dtx"><div class="dnm"><i class="vq${u.w?' b':''}"></i>${nm(u.w)}</div>${u.j.map(j=>`<div class="dls">${say(j)}${ctl(j)}</div>`).join('')}</div></div>`).join('')}</div>`;
+  else if(v===2)body=`<div class="dscr">${runs.map(u=>u.j.map((j,x)=>`<div class="dwho">${x?'':ph(u.w,' sm')+`<span>${nm(u.w)}</span>`}</div><div class="dls${x?' cont':''}">${say(j)}${ctl(j)}</div>`).join('')).join('')}</div>`;
+  else body=`<div class="dmsg">${runs.map(u=>`<div class="drun ${u.w?'r':'l'}">${ph(u.w)}<div class="dlines"><div class="dnm">${nm(u.w)}</div>${u.j.map(j=>`<div class="dln"><div class="vbub">${say(j)}</div>${ctl(j)}</div>`).join('')}</div></div>`).join('')}</div>`;
+  return head+body+adds}
  case 'voices':{/* two columns, one per character: optional photo, then comments with the speaker set apart (square = that character's mark) */
   const X=pg>=10?PB(pg):(S.au[0]||S),C=X.chars||[];
   const side=(k,c)=>{const sd=d[k]||{},rows=sd.rows||[],Q=P+k+'.';
@@ -611,7 +654,7 @@ function blocksHtml(pg,start,an){const arr=BA(pg)||[];let n=start,h='';
   const body=blockBody(pg,i,b),tools=blockTools(pg,i,b,arr.length),off=b.off?' boff':'';
   if(R.band===null)h+=`<div class="bxd blkx${off}">${tools}${body}</div>`;
   else{const gear=BUI.gear===pg+':'+i&&(b.t==='image'||b.t==='pair')?(b.t==='image'?blockSettings(pg,i,b):pairSettings(pg,i,b)):'';
-   const nb=noBand(b);h+=`<div class="blk blkx${nb?' nob':''}${off}">${nb?'':`<div class="bd"><span>${T(`${BP(pg)}.${i}.band`,'','span',R.band)}</span></div>`}${tools}<div class="bb bb-${b.t} v${b.v||0}">${body}</div>${gear}</div>`}
+   const nb=noBand(b);h+=`<div class="blk blkx${nb?' nob':''}${frameless(b)?' frl':''}${off}">${nb?'':`<div class="bd"><span>${T(`${BP(pg)}.${i}.band`,'','span',R.band)}</span></div>`}${tools}<div class="bb bb-${b.t} v${b.v||0}">${body}</div>${gear}</div>`}
   h+=add(i+1)});
  return h}
 function meFX(an){
@@ -892,8 +935,10 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!l
  if(k==='fx'){const r=b.getBoundingClientRect(),x=Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))),y=Math.round(Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100)));if(BUI.tab==='m'){blk.d.mfx=x;blk.d.mfy=y}else{blk.d.fx=x;blk.d.fy=y}paint();return}
  const RS=b.dataset.s?(blk.d[b.dataset.s]=blk.d[b.dataset.s]||{rows:[]}):blk.d;
  if(k==='hide'){blk.off=!blk.off;paint();return}
+ if(k==='dsw'){const r=blk.d.rows[+b.dataset.r];r.a=r.a?0:1;paint();return}
+ if(k==='dnp'){(blk.d[b.dataset.s]||{}).photo='';paint();return}
  if(k==='vhead'){blk.d.nohead=!blk.d.nohead;paint();return}
- if(k==='radd'){const t=blk.t,rows=RS.rows=RS.rows||[];rows.push(t==='kv'?{k:'KEY',v:'value'}:t==='links'?{t:'Label',u:'https://'}:t==='voices'?{w:'Name',n:'',s:'What they said.'}:{t:'New',n:'Text',c:0});paint();return}
+ if(k==='radd'){const t=blk.t,rows=RS.rows=RS.rows||[];rows.push(t==='kv'?{k:'KEY',v:'value'}:t==='links'?{t:'Label',u:'https://'}:t==='voices'?{w:'Name',n:'',s:'What they said.'}:t==='dlg'?{a:+b.dataset.w||0,s:'Say something.'}:{t:'New',n:'Text',c:0});paint();return}
  if(k==='rdel'){RS.rows.splice(+b.dataset.r,1);paint();return}
  if(k==='rmv'){const r=+b.dataset.r,j=r+ +b.dataset.d,rows=RS.rows;if(j>=0&&j<rows.length)[rows[r],rows[j]]=[rows[j],rows[r]];paint();return}
  if(k==='ck'){const r=blk.d.rows[+b.dataset.r];r.c=r.c?0:1;paint();return}

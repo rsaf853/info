@@ -300,6 +300,10 @@ label.av{cursor:pointer}
 .bx-q3 small,.bx-q4 small,.bx-q5 small,.bx-q6 small{display:block;margin-top:9px;font:600 10px var(--sans);color:var(--mut)}.bx-q4 small{color:inherit;opacity:.55}
 /* attribution: italic, no letter spacing (all quote styles) */
 .bx-q small{letter-spacing:0;font-style:italic;font-size:11px}
+/* hidden block (edit mode only) */
+.boff{opacity:.38;position:relative}.boff:hover{opacity:.6}
+.boff::after{content:"HIDDEN";position:absolute;left:50%;transform:translateX(-50%);top:-9px;z-index:2;background:var(--bg);border:1px solid var(--fg);padding:0 6px;font:600 9px/1.6 var(--sans);letter-spacing:.12em;color:var(--fg)}
+.bxtb .hdb{font:600 9px var(--sans);letter-spacing:.1em;padding:0 7px}.bxtb .hdb.on{background:var(--bg);color:var(--fg)}
 /* COMMENTS block: two columns, one per character */
 .bb-voices{padding:0}.bx-vc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line)}.bx-vc>.vcc{background:var(--bg)}
 .vcc{padding-bottom:18px}
@@ -508,7 +512,7 @@ const noBand=b=>b.t==='image'&&!(b.v||0);
 const fxHidden=(b,h)=>!!(h&&((b.t==='fx_about'&&h.about)||(b.t==='fx_guide'&&h.guide)));
 let FXR={};
 const fxTools=(pg,i,b,n)=>`<div class="bxtb ctl"><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="-1"')} title="Move up" ${i===0?'disabled':''}>↑</button><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="1"')} title="Move down" ${i===n-1?'disabled':''}>↓</button>${b.t==='fx_about'||b.t==='fx_guide'?`<i class="sp"></i><button type="button" data-a="${b.t==='fx_about'?'hideabout':'hideguide'}" title="Delete block">✕</button>`:''}</div>`;
-const bandCount=(a,h)=>(a||[]).filter(b=>BT[b.t]&&BT[b.t].band!==null&&!noBand(b)&&!fxHidden(b,h)).length;
+const bandCount=(a,h)=>(a||[]).filter(b=>BT[b.t]&&BT[b.t].band!==null&&!noBand(b)&&!fxHidden(b,h)&&!b.off).length;
 const BUI={pal:'',gear:'',tab:'d'};
 const imgPair=(u,uD)=>{const l=u||uD,k=uD||u;return l?`<img class="il" src="${esc(l)}" alt="" draggable="false"><img class="id" src="${esc(k)}" alt="" draggable="false">`:''};
 const bAttr=(pg,i,x='')=>`data-pg="${pg}" data-bi="${i}"${x}`;
@@ -564,16 +568,18 @@ function blockSettings(pg,i,b){const d=b.d,tab=BUI.tab,m=tab==='m',fx=m?(d.mfx??
  <button type="button" class="xb bxdone" data-bk="gear" ${bAttr(pg,i)}>DONE</button></div>`}
 function pairSettings(pg,i,b){const d=b.d;const one=k=>{const x=d[k]||{};return`<div><label>PICTURE ${k.toUpperCase()}</label><div class="bxtwo"><label class="bxth"><span class="bxt">${x.src?`<img src="${esc(x.src)}" alt="">`:'<em>EMPTY</em>'}</span><b>LIGHT</b><input type="file" accept="image/*" hidden data-up="${BP(pg)}.${i}.d.${k}.src"></label><label class="bxth"><span class="bxt">${x.srcD?`<img src="${esc(x.srcD)}" alt="">`:(x.src?`<img src="${esc(x.src)}" alt="" style="opacity:.45">`:'<em>EMPTY</em>')}</span><b>DARK</b><input type="file" accept="image/*" hidden data-up="${BP(pg)}.${i}.d.${k}.srcD"></label></div></div>`};
  return`<div class="bxpop"><h5>PICTURES</h5>${one('a')}${one('b')}<p class="bxnote">Click a picture to upload. With no dark picture the light one is used in dark mode.</p><button type="button" class="xb bxdone" data-bk="gear" ${bAttr(pg,i)}>DONE</button></div>`}
-function blockTools(pg,i,b,n){const R=BT[b.t];return`<div class="bxtb ctl"><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="-1"')} title="Move up" ${i===0?'disabled':''}>↑</button><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="1"')} title="Move down" ${i===n-1?'disabled':''}>↓</button><i class="sp"></i>${R.v.length>1?`<button type="button" class="dsg" data-bk="ds" ${bAttr(pg,i)} title="Change design">DESIGN · ${R.v[b.v||0]}</button>`:`<span class="dsg">${R.v[0]}</span>`}${b.t==='image'||b.t==='pair'?`<button type="button" data-bk="gear" ${bAttr(pg,i)} title="Image settings">⚙</button>`:''}<i class="sp"></i><button type="button" data-bk="dup" ${bAttr(pg,i)} title="Duplicate">⧉</button><button type="button" data-bk="del" ${bAttr(pg,i)} title="Delete">✕</button></div>`}
+function blockTools(pg,i,b,n){const R=BT[b.t];return`<div class="bxtb ctl"><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="-1"')} title="Move up" ${i===0?'disabled':''}>↑</button><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="1"')} title="Move down" ${i===n-1?'disabled':''}>↓</button><i class="sp"></i>${R.v.length>1?`<button type="button" class="dsg" data-bk="ds" ${bAttr(pg,i)} title="Change design">DESIGN · ${R.v[b.v||0]}</button>`:`<span class="dsg">${R.v[0]}</span>`}${b.t==='image'||b.t==='pair'?`<button type="button" data-bk="gear" ${bAttr(pg,i)} title="Image settings">⚙</button>`:''}<i class="sp"></i><button type="button" class="hdb${b.off?' on':''}" data-bk="hide" ${bAttr(pg,i)} title="${b.off?'Show this block':'Hide this block'}">${b.off?'SHOW':'HIDE'}</button><button type="button" data-bk="dup" ${bAttr(pg,i)} title="Duplicate">⧉</button><button type="button" data-bk="del" ${bAttr(pg,i)} title="Delete">✕</button></div>`}
 function blocksHtml(pg,start,an){const arr=BA(pg)||[];let n=start,h='';
  const add=i=>live()?`<div class="bxadd ctl"><button type="button" data-bk="add" ${bAttr(pg,i)}>+ ADD BLOCK</button></div>${BUI.pal===pg+':'+i?`<div class="bxpal ctl"><div class="gr">${Object.entries(BT).filter(([k,R])=>!R.fx).map(([k,R])=>`<button type="button" data-bk="new" data-t="${k}" ${bAttr(pg,i)}><b>${R.n}</b><small>${R.d}</small></button>`).join('')}</div></div>`:''}`:'';
  h+=add(0);
  arr.forEach((b,i)=>{const R=BT[b.t];
   if(R.fx){h+=FXR[b.t](n,i,fxTools(pg,i,b,arr.length));if(!fxHidden(b,HB(pg)))n++;h+=add(i+1);return}
-  const body=blockBody(pg,i,b),tools=blockTools(pg,i,b,arr.length);
-  if(R.band===null)h+=`<div class="bxd blkx">${tools}${body}</div>`;
+  /* hidden blocks: gone from the page, shown dimmed in edit mode so they can be brought back */
+  if(b.off&&!live()){return}
+  const body=blockBody(pg,i,b),tools=blockTools(pg,i,b,arr.length),off=b.off?' boff':'';
+  if(R.band===null)h+=`<div class="bxd blkx${off}">${tools}${body}</div>`;
   else{const gear=BUI.gear===pg+':'+i&&(b.t==='image'||b.t==='pair')?(b.t==='image'?blockSettings(pg,i,b):pairSettings(pg,i,b)):'';
-   const nb=noBand(b);h+=`<div class="blk blkx${nb?' nob':''}">${nb?'':`<div class="bd"><span>${T(`${BP(pg)}.${i}.band`,'','span',R.band)}</span></div>`}${tools}<div class="bb bb-${b.t} v${b.v||0}">${body}</div>${gear}</div>`}
+   const nb=noBand(b);h+=`<div class="blk blkx${nb?' nob':''}${off}">${nb?'':`<div class="bd"><span>${T(`${BP(pg)}.${i}.band`,'','span',R.band)}</span></div>`}${tools}<div class="bb bb-${b.t} v${b.v||0}">${body}</div>${gear}</div>`}
   h+=add(i+1)});
  return h}
 function meFX(an){
@@ -853,6 +859,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!l
  if(k==='clrd'){blk.d.srcD='';paint();return}
  if(k==='fx'){const r=b.getBoundingClientRect(),x=Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))),y=Math.round(Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100)));if(BUI.tab==='m'){blk.d.mfx=x;blk.d.mfy=y}else{blk.d.fx=x;blk.d.fy=y}paint();return}
  const RS=b.dataset.s?(blk.d[b.dataset.s]=blk.d[b.dataset.s]||{rows:[]}):blk.d;
+ if(k==='hide'){blk.off=!blk.off;paint();return}
  if(k==='radd'){const t=blk.t,rows=RS.rows=RS.rows||[];rows.push(t==='kv'?{k:'KEY',v:'value'}:t==='links'?{t:'Label',u:'https://'}:t==='voices'?{w:'Name',n:'',s:'What they said.'}:{t:'New',n:'Text',c:0});paint();return}
  if(k==='rdel'){RS.rows.splice(+b.dataset.r,1);paint();return}
  if(k==='rmv'){const r=+b.dataset.r,j=r+ +b.dataset.d,rows=RS.rows;if(j>=0&&j<rows.length)[rows[r],rows[j]]=[rows[j],rows[r]];paint();return}

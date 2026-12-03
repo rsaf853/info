@@ -264,8 +264,10 @@ label.av{cursor:pointer}
  .vr{padding-left:16px}.vr::before{left:0}.vl:not(.open) .vr.nxt{padding-left:0}
  .vl:not(.open) .vr.nxt::before{display:none}
  .vl:not(.open) .vr.nxt .mv{color:var(--fg)}.vl:not(.open) .vr.nxt .ar{opacity:1;transform:none}
- .vtg{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;background:none;font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);cursor:pointer}
- .vtg i{font-style:normal;display:inline-block;transition:transform .3s}.vl.open .vtg i{transform:rotate(180deg)}
+ .vtg{display:flex;justify-content:flex-start;align-items:center;gap:9px;width:100%;padding:10px 0;border:0;background:none;font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);cursor:pointer}
+ .vtg .pl{position:relative;width:9px;height:9px;flex:none;transition:transform .35s cubic-bezier(.3,.8,.2,1)}
+ .vtg .pl::before,.vtg .pl::after{content:"";position:absolute;background:currentColor;transition:transform .35s cubic-bezier(.3,.8,.2,1)}
+ .vtg .pl::before{left:0;right:0;top:4px;height:1.5px}.vtg .pl::after{top:0;bottom:0;left:3.75px;width:1.5px}.vl.open .vtg .pl{transform:rotate(180deg)}.vl.open .vtg .pl::after{transform:scaleY(0)}
 }
 /* hovering the opening header shows the profile photo in place of the diagram (it leads back to the profile) */
 .vhd .dg{position:relative}
@@ -702,7 +704,7 @@ function varList(an){
  const rows=S.au.map((v,i)=>{const P=v.pair||{},mv=P.mv||P.title||v.slug;
   const ctl=L?`<span class="vctl ctl"><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="-1"${i===0?' disabled':''} aria-label="move up">↑</button><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="1"${i===n-1?' disabled':''} aria-label="move down">↓</button><button type="button" class="xb" data-a="auRm" data-i="${i}" aria-label="delete">×</button></span>`:'';
   return`<div class="vw"><a class="vr${i===cur?' on':''}${i===nx?' nxt':''}" href="#/${esc(v.slug)}"><span class="mv"><span class="nl">NEXT</span>${arrowMv(mv)}</span><span class="s">${esc([P.title,v.slug].filter(Boolean).join(' · '))}</span></a>${ctl}</div>`}).join('');
- return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','variations')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><span>${esc(getp(S,'bands.vars')||'variations')}</span><i>▾</i></button></nav>`}
+ return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','variations')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><i class="pl" aria-hidden="true"></i><span>${esc(getp(S,'bands.vars')||'variations')}</span></button></nav>`}
 function pageAll(an){
  const a=i=>an?` a" style="--i:${i}`:'"';
  if(cur>=S.au.length)cur=-1;

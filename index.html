@@ -184,7 +184,7 @@ label.av{cursor:pointer}
 .nx.nxe{cursor:default;gap:6px}.nx.nxe:hover{background:none;color:inherit;padding-left:0;padding-right:0}
 .nxa{display:inline-grid;place-items:center;min-width:22px;height:20px;border:1px solid var(--fg);font-size:11px}.nxa:hover{background:var(--fg);color:var(--bg)}
 .pfr>.c.pf{padding:0}.pfr .av{width:100%;max-width:none;height:auto;aspect-ratio:1/1}.pfr .av i{display:none}
-/* two photos: no divider between them; the line next to # moves onto the number cell so both photos get the exact same width */.pfr:not(.one)>.c.pf{border-left:0}.pfr:not(.one)>.n{border-right:1px solid var(--line);align-self:stretch}.pfr.one>.c.pf{grid-column:2/4}.pfr.one .av{aspect-ratio:2/1}
+/* two photos: no divider between them; the line next to # moves onto the number cell so both photos get the exact same width */.pfr:not(.one)>.c.pf{border-left:0}.pfr:not(.one)>.n{border-right:1px solid var(--line);align-self:stretch}.pnm>.c{padding-top:2px;padding-bottom:12px}.pnm .pn{margin-top:9px}.pnm.sp>.c+.c{border-left:0}.pnm.sp>.n{border-right:1px solid var(--line)}.pnm.sp>.c{border-left:0}.pfr.one>.c.pf{grid-column:2/4}.pfr.one .av{aspect-ratio:2/1}
 /* with a picture the cell takes the picture's own shape (no cropping); empty cells keep the placeholder shape */
 .pfr{align-items:start}.pfr .av:has(img){aspect-ratio:auto;display:block}.pfr .av img{position:static;display:block;width:100%;height:auto}
 .pmc{display:none;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.edit:not(.prev) .pmc{display:flex}.pmc .xb.on{background:var(--fg);color:var(--bg)}
@@ -552,7 +552,8 @@ function auSection(an,pg){
  /* character photos: classic (photo + name), split (two photos filling the row), one (one big photo across both) */
  const pm=PM.includes(B.photoMode)?B.photoMode:'classic';
  const fill=(p,ph)=>`<div class="c pf">${photo(p,ph)}</div>`;
- const nameRow=()=>live()?`<div class="rw r3 pnm"><span class="n"></span>${[0,1].map(k=>`<div class="c"><span class="k">NAME</span>${T(`${F}chars.${k}.name`,'v','div','Name')}</div>`).join('')}</div>`:'';
+ /* names under the photos in TWO PHOTOS / ONE PHOTO, big like the PHOTO + NAME cards (editable in place) */
+ const nameRow=()=>`<div class="rw r3 pnm${pm==='split'?' sp':''}"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${T(`${F}chars.${k}.name`,'','span','Name')}</div></div>`).join('')}</div>`;
  const pmBtn=live()?`<div class="pmc ctl">${PM.map(m=>`<button type="button" class="xb${m===pm?' on':''}" data-a="pmode" data-m="${m}">${PMN[m]}</button>`).join('')}</div>`:'';
  const photoRow=()=>pmBtn+(pm==='classic'?`<div class="rw r3"><span class="n">1.</span>${card(0)}${card(1)}</div>`
   :pm==='split'?`<div class="rw r3 pfr"><span class="n">1.</span>${fill(`${F}chars.0.photo`,esc(B.chars[0].ph||'PHOTO'))}${fill(`${F}chars.1.photo`,esc(B.chars[1].ph||'PHOTO'))}</div>${nameRow()}`

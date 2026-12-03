@@ -508,7 +508,9 @@ function meFX(an){
  };
  }
 /* variation list: notation lines; on phones it sits at the bottom, folded to the NEXT line */
-const arrowMv=mv=>{const w=esc(mv).split(/\s+(?=\d+\.)/);const last=w.pop()||'';return w.map(x=>`<span style="white-space:nowrap">${x}</span>`).join(' ')+(w.length?' ':'')+`<span style="white-space:nowrap">${last}<span class="ar" aria-hidden="true"><b></b><i></i></span></span>`};
+/* notation: move pairs never split; a new line every 3 moves (1–3 / 4–6 …); the arrow sticks to the last move */
+const arrowMv=mv=>{const w=esc(mv).split(/\s+(?=\d+\.)/);const last=w.pop()||'';const sep=i=>i&&i%3===0?'<br>':' ';
+ return w.map((x,i)=>(i?sep(i):'')+`<span style="white-space:nowrap">${x}</span>`).join('')+(w.length?sep(w.length):'')+`<span style="white-space:nowrap">${last}<span class="ar" aria-hidden="true"><b></b><i></i></span></span>`};
 function varList(an){
  const n=S.au.length,nx=(cur+1)%Math.max(n,1),L=live();
  const rows=S.au.map((v,i)=>{const P=v.pair||{},mv=P.mv||P.title||v.slug;

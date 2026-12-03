@@ -195,11 +195,11 @@ label.av{cursor:pointer}
 /* ---------- one page: profile + variations (left), profile blocks or the chosen variation (right) ---------- */
 .side>.L{margin-bottom:0}
 .vl{margin-top:26px}
-.vh{font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);margin-bottom:8px}
+.vh{display:none}.edit:not(.prev) .vh{display:block;font:600 12px var(--sans);color:var(--mut);margin-bottom:8px}
 .vw{position:relative}
-/* no lines: the variation being viewed (and the one under the mouse) gets the small black square, like the character marks */
-.vr{display:block;position:relative;padding:8px 0 8px 16px}
-.vr::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;background:var(--fg);transform:scale(0);transition:transform .3s cubic-bezier(.3,.8,.2,1)}
+/* no lines, no label, flush left: the variation being viewed (and the one under the mouse) gets the small black square, like the character marks */
+.vr{display:block;position:relative;padding:8px 0}
+.vr::before{content:"";position:absolute;left:-14px;top:14px;width:7px;height:7px;background:var(--fg);transform:scale(0);transition:transform .3s cubic-bezier(.3,.8,.2,1)}
 .vr.on::before,.vr:hover::before,.vr:focus-visible::before{transform:scale(1)}
 .vr .mv{display:block;font:700 13px/1.45 var(--sans);letter-spacing:0;word-spacing:.08em;color:var(--mut);transition:color .25s}
 .vr .ar{display:inline-flex;align-items:center;margin-left:8px;vertical-align:middle;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s cubic-bezier(.3,.8,.2,1)}
@@ -231,7 +231,7 @@ label.av{cursor:pointer}
  .vl:not(.open) .vw{display:none}.vl:not(.open) .vw:has(.nxt){display:block}
  .edit:not(.prev) .vl .vw{display:block}
  .vl:not(.open) .vr.nxt .nl{display:inline-block;margin-right:8px;font:600 9px var(--sans);letter-spacing:.14em;color:var(--mut);vertical-align:1px}
- .vl:not(.open) .vr.nxt{padding-left:0}.vl:not(.open) .vr.nxt::before{display:none}
+ .vl:not(.open) .vr.nxt::before{display:none}
  .vl:not(.open) .vr.nxt .mv{color:var(--fg)}.vl:not(.open) .vr.nxt .ar{opacity:1;transform:none}
  .vtg{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;background:none;font:600 10px var(--sans);letter-spacing:.14em;color:var(--mut);cursor:pointer}
  .vtg i{font-style:normal;display:inline-block;transition:transform .3s}.vl.open .vtg i{transform:rotate(180deg)}

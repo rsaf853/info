@@ -231,6 +231,9 @@ label.av{cursor:pointer}
  .vl:not(.open) .vw{display:none}.vl:not(.open) .vw:has(.nxt){display:block}
  .edit:not(.prev) .vl .vw{display:block}
  .vl:not(.open) .vr.nxt .nl{display:inline-block;margin-right:8px;font:600 9px var(--sans);letter-spacing:.14em;color:var(--mut);vertical-align:1px}
+ /* mobile keeps the label and the square inside the column */
+ .vh{display:block;font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);margin-bottom:8px}
+ .vr{padding-left:16px}.vr::before{left:0}.vl:not(.open) .vr.nxt{padding-left:0}
  .vl:not(.open) .vr.nxt::before{display:none}
  .vl:not(.open) .vr.nxt .mv{color:var(--fg)}.vl:not(.open) .vr.nxt .ar{opacity:1;transform:none}
  .vtg{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;background:none;font:600 10px var(--sans);letter-spacing:.14em;color:var(--mut);cursor:pointer}

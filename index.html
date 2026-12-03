@@ -714,7 +714,7 @@ function pageAll(an){
  if(cur<0){meFX(an);main=blocksHtml(1,1,an)}
  else main=auSection(an,pg);
  const home=cur>=0?' data-home title="Profile"':'';
- return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}">${cur<0?`${live()?`<div class="avm ctl">${[['0','SQUARE'],['1','ORIGINAL RATIO']].map(([m,n])=>`<button type="button" class="xb${(S.avNat?'1':'0')===m?' on':''}" data-a="avnat" data-m="${m}">${n}</button>`).join('')}</div>`:''}<div class="id${S.avNat?' nat':''}">${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}`:`<div class="vhd"${home}>${AUH.replace('</svg></div>',`</svg>${live()?'':`<span class="dgp">${getp(S,'avatar')?`<img src="${esc(getp(S,'avatar'))}" alt="" draggable="false">`:'PROFILE'}</span>`}</div>`)}</div>`}</aside>${varList(an)}</div>
+ return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}">${cur<0?`${live()?`<div class="avm ctl">${[['0','SQUARE'],['1','ORIGINAL RATIO']].map(([m,n])=>`<button type="button" class="xb${(S.avNat?'1':'0')===m?' on':''}" data-a="avnat" data-m="${m}">${n}</button>`).join('')}</div>`:''}<div class="id${S.avNat?' nat':''}">${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}`:`<div class="vhd"${home}>${AUH.replace('</svg></div>',`</svg>${live()?'':`<span class="dgp">${getp(S,'avatar')?`<img src="${esc(getp(S,'avatar'))}" alt="" draggable="false">`:'PROFILE'}</span>`}</div>`)}</div>`}</aside></div>
  <section class="Rt">${main}</section>
  ${foot(an)}</div>`}
 function titleBlock(F,P){
@@ -774,8 +774,9 @@ function paint(an=false){
 }
 function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
  /* old addresses still work: #/pair → first variation, #/pair2 → second */
- if(h==='pair'||h==='pair2'){const v=S.au[h==='pair'?0:1];location.replace(v?'#/'+v.slug:'#/');return}
- const nx=h?S.au.findIndex(v=>v.slug===h):-1;
+ /* the pair pages moved to e4e5.uk (!!): old addresses go there */
+ if(h){const v=h==='pair'?S.au[0]:h==='pair2'?S.au[1]:S.au.find(x=>x.slug===h);location.replace('https://e4e5.uk/#/pair'+(v?'/'+v.slug:''));return}
+ const nx=-1;
  /* first load: everything rises in. Later page changes play the MOVE: the left column stays, the diagram plays its move,
     the black bands draw in one after another. */
  const show=()=>{const oW=$('#app .W'),ow=oW&&getComputedStyle(oW).maxWidth;cur=nx;if(!routed||editing||RM()){paint(!routed)}else{paint(false);moveIn();slideW(ow)}routed=true;window.scrollTo(0,0)};
@@ -909,21 +910,6 @@ $('#pv').onclick=()=>{preview=!preview;paint()};
 $('#ex').onclick=async()=>{S=DEF();await load();editing=false;preview=false;paint()};
 $('#lo').onclick=async()=>{if(sb)await sb.auth.signOut();logged=false;editing=false;preview=false;S=DEF();await load();paint()};
 window.addEventListener('hashchange',route);
-/* ---- swipe to switch page (left: next, right: back) ---- */
-(()=>{let x0=0,y0=0,t0=0,ok=false;
- const skip=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"],[contenteditable="plaintext-only"],.lgf,#tbar,.tbh');
- document.addEventListener('touchstart',e=>{
-  if(e.touches.length!==1||skip(e.target)||(getSelection()&&String(getSelection()).length)){ok=false;return}
-  const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();ok=true},{passive:true});
- document.addEventListener('touchend',e=>{
-  if(!ok)return;ok=false;
-  const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-  if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
-  if(dx<0&&cur<S.au.length-1)goAU(cur+1);
-  else if(dx>0&&cur>-1)goAU(cur-1);
- },{passive:true});
-})();
-
 /* ---- start ---- */
 (async()=>{
  if(SB_URL&&SB_KEY&&window.supabase){

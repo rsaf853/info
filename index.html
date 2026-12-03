@@ -227,18 +227,21 @@ label.av{cursor:pointer}
 @media(max-width:759px){
  .W.vx{display:flex;flex-direction:column}
  .W.vx .side{display:contents}
- .W.vx .side>.L{order:0;margin-bottom:24px}.W.vx>.Rt{order:1}.W.vx .vl{order:2;margin-top:12px}.W.vx>.ft{order:3}.W.vx>.lgf{order:4}
+ .W.vx .side>.L{order:0;margin-bottom:24px}.W.vx>.Rt{order:1}.W.vx .vl{order:2;margin-top:0}.W.vx>.ft{order:3}.W.vx>.lgf{order:4}
  .auh{align-items:flex-start;gap:16px}.auh .dg{width:76px}
  /* folded: only the NEXT variation shows; ALL opens the list */
  .vl:not(.open) .vw{display:none}.vl:not(.open) .vw:has(.nxt){display:block}
  .edit:not(.prev) .vl .vw{display:block}
  .vl:not(.open) .vr.nxt .nl{display:inline-block;margin-right:8px;font:600 9px var(--sans);letter-spacing:.14em;color:var(--mut);vertical-align:1px}
  /* mobile keeps the label and the square inside the column */
- .vh{display:block;font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);margin-bottom:8px}
+ .vh{display:none}.edit:not(.prev) .vh{display:block}
+ /* one line per notation on mobile (no break after move 3) */
+ .vr .mv br{display:none}
+ .vl .addb{display:none!important}
  .vr{padding-left:16px}.vr::before{left:0}.vl:not(.open) .vr.nxt{padding-left:0}
  .vl:not(.open) .vr.nxt::before{display:none}
  .vl:not(.open) .vr.nxt .mv{color:var(--fg)}.vl:not(.open) .vr.nxt .ar{opacity:1;transform:none}
- .vtg{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;background:none;font:600 10px var(--sans);letter-spacing:.14em;color:var(--mut);cursor:pointer}
+ .vtg{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;background:none;font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);cursor:pointer}
  .vtg i{font-style:normal;display:inline-block;transition:transform .3s}.vl.open .vtg i{transform:rotate(180deg)}
 }
 /* ---------- highlight styles (==text== is style 1; =={2}text== … =={6}text==) ---------- */
@@ -536,14 +539,14 @@ function meFX(an){
  }
 /* variation list: notation lines; on phones it sits at the bottom, folded to the NEXT line */
 /* notation: move pairs never split; a new line every 3 moves (1–3 / 4–6 …); the arrow sticks to the last move */
-const arrowMv=mv=>{const w=esc(mv).split(/\s+(?=\d+\.)/);const last=w.pop()||'';const sep=i=>i&&i%3===0?'<br>':' ';
+const arrowMv=mv=>{const w=esc(mv).split(/\s+(?=\d+\.)/);const last=w.pop()||'';const sep=i=>i&&i%3===0?' <br>':' ';
  return w.map((x,i)=>(i?sep(i):'')+`<span style="white-space:nowrap">${x}</span>`).join('')+(w.length?sep(w.length):'')+`<span style="white-space:nowrap">${last}<span class="ar" aria-hidden="true"><b></b><i></i></span></span>`};
 function varList(an){
  const n=S.au.length,nx=(cur+1)%Math.max(n,1),L=live();
  const rows=S.au.map((v,i)=>{const P=v.pair||{},mv=P.mv||P.title||v.slug;
   const ctl=L?`<span class="vctl ctl"><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="-1"${i===0?' disabled':''} aria-label="move up">↑</button><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="1"${i===n-1?' disabled':''} aria-label="move down">↓</button><button type="button" class="xb" data-a="auRm" data-i="${i}" aria-label="delete">×</button></span>`:'';
   return`<div class="vw"><a class="vr${i===cur?' on':''}${i===nx?' nxt':''}" href="#/${esc(v.slug)}"><span class="mv"><span class="nl">NEXT</span>${arrowMv(mv)}</span><span class="s">${esc([P.title,v.slug].filter(Boolean).join(' · '))}</span></a>${ctl}</div>`}).join('');
- return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','variations')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><span>ALL ${n}</span><i>▾</i></button></nav>`}
+ return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','variations')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><span>${esc(getp(S,'bands.vars')||'variations')}</span><i>▾</i></button></nav>`}
 function pageAll(an){
  const a=i=>an?` a" style="--i:${i}`:'"';
  if(cur>=S.au.length)cur=-1;

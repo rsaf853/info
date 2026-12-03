@@ -244,6 +244,12 @@ label.av{cursor:pointer}
  .vtg{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;background:none;font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);cursor:pointer}
  .vtg i{font-style:normal;display:inline-block;transition:transform .3s}.vl.open .vtg i{transform:rotate(180deg)}
 }
+/* hovering the opening header shows the profile photo in place of the diagram (it leads back to the profile) */
+.vhd .dg{position:relative}
+.dgp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--mut);font:600 9px var(--sans);letter-spacing:.12em;opacity:0;transition:opacity .3s;pointer-events:none}
+.dgp img{width:100%;height:100%;object-fit:cover;display:block}
+.vhd:hover .dgp{opacity:1}
+@media(hover:none){.dgp{display:none}}
 /* variation page: opening header in the left column (diagram on top, then ECO, title, variation) */
 .L .auh{margin:0}
 .nm{font-size:24px}.L .pt .t{font-size:24px;line-height:1.1;letter-spacing:-.05em}
@@ -580,7 +586,7 @@ function pageAll(an){
  if(cur<0){meFX(an);main=blocksHtml(1,1,an)}
  else main=auSection(an,pg);
  const home=cur>=0?' data-home title="Profile"':'';
- return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}">${cur<0?`<div class="id">${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}`:`<div class="vhd"${home}>${AUH}</div>`}</aside>${varList(an)}</div>
+ return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}">${cur<0?`<div class="id">${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}`:`<div class="vhd"${home}>${AUH.replace('</svg></div>',`</svg>${live()?'':`<span class="dgp">${getp(S,'avatar')?`<img src="${esc(getp(S,'avatar'))}" alt="" draggable="false">`:'PROFILE'}</span>`}</div>`)}</div>`}</aside>${varList(an)}</div>
  <section class="Rt">${main}</section>
  ${foot(an)}</div>`}
 function titleBlock(F,P){

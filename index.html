@@ -184,7 +184,12 @@ label.av{cursor:pointer}
 .nx.nxe{cursor:default;gap:6px}.nx.nxe:hover{background:none;color:inherit;padding-left:0;padding-right:0}
 .nxa{display:inline-grid;place-items:center;min-width:22px;height:20px;border:1px solid var(--fg);font-size:11px}.nxa:hover{background:var(--fg);color:var(--bg)}
 .pfr>.c.pf{padding:0}.pfr .av{width:100%;max-width:none;height:auto;aspect-ratio:1/1}.pfr .av i{display:none}
-/* two photos: no divider between them; the line next to # moves onto the number cell so both photos get the exact same width */.pfr:not(.one)>.c.pf{border-left:0}.pfr:not(.one)>.n{border-right:1px solid var(--line);align-self:stretch}.pnm>.c{padding-top:2px;padding-bottom:12px}.pnm .pn{margin-top:9px}.pnm.sp>.c+.c{border-left:0}.pnm.sp>.n{border-right:1px solid var(--line)}.pnm.sp>.c{border-left:0}.pfr.one>.c.pf{grid-column:2/4}.pfr.one .av{aspect-ratio:2/1}
+/* two photos: no divider between them; the line next to # moves onto the number cell so both photos get the exact same width */.pfr:not(.one)>.c.pf{border-left:0}.pfr:not(.one)>.n{border-right:1px solid var(--line);align-self:stretch}.pfr>.c.pf{position:relative}
+.pov{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:40px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0));color:#fff;font:800 22px/1.05 var(--sans);letter-spacing:-.05em;opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease,ease),transform .35s var(--ease,ease);pointer-events:none}
+.pov span{min-width:0;overflow-wrap:anywhere}.pfr.one .pov span{flex:1}.pfr.one .pov span+span{text-align:right}
+.pfr>.c.pf:hover .pov{opacity:1;transform:none}
+@media(max-width:759px){.pov{font-size:17px;padding:28px 10px 9px}}
+.pnm>.c{padding-top:2px;padding-bottom:12px}.pnm .pn{margin-top:9px}.pnm.sp>.c+.c{border-left:0}.pnm.sp>.n{border-right:1px solid var(--line)}.pnm.sp>.c{border-left:0}.pfr.one>.c.pf{grid-column:2/4}.pfr.one .av{aspect-ratio:2/1}
 /* with a picture the cell takes the picture's own shape (no cropping); empty cells keep the placeholder shape */
 .pfr{align-items:start}.pfr .av:has(img){aspect-ratio:auto;display:block}.pfr .av img{position:static;display:block;width:100%;height:auto}
 .pmc{display:none;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.edit:not(.prev) .pmc{display:flex}.pmc .xb.on{background:var(--fg);color:var(--bg)}
@@ -551,13 +556,14 @@ function auSection(an,pg){
  const card=k=>`<div class="c pc">${photo(`${F}chars.${k}.photo`,esc(B.chars[k].ph||'PHOTO'))}<div class="pn">${T(`${F}chars.${k}.name`,'')}</div>${live()?`<div class="phl"><span class="k">PHOTO TEXT</span>${T(`${F}chars.${k}.ph`,'v','div','PHOTO')}</div>`:''}</div>`;
  /* character photos: classic (photo + name), split (two photos filling the row), one (one big photo across both) */
  const pm=PM.includes(B.photoMode)?B.photoMode:'classic';
- const fill=(p,ph)=>`<div class="c pf">${photo(p,ph)}</div>`;
- /* names under the photos in TWO PHOTOS / ONE PHOTO, big like the PHOTO + NAME cards (editable in place) */
- const nameRow=()=>`<div class="rw r3 pnm${pm==='split'?' sp':''}"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${T(`${F}chars.${k}.name`,'','span','Name')}</div></div>`).join('')}</div>`;
+ const nmo=ks=>live()?'':`<div class="pov">${ks.map(k=>`<span>${esc(B.chars[k].name||'')}</span>`).join('')}</div>`;
+ const fill=(p,ph,ks)=>`<div class="c pf">${photo(p,ph)}${ks?nmo(ks):''}</div>`;
+ /* TWO PHOTOS / ONE PHOTO: names appear over the photo on hover (view), and as a big editable row under it (edit mode) */
+ const nameRow=()=>!live()?'':`<div class="rw r3 pnm${pm==='split'?' sp':''}"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${T(`${F}chars.${k}.name`,'','span','Name')}</div></div>`).join('')}</div>`;
  const pmBtn=live()?`<div class="pmc ctl">${PM.map(m=>`<button type="button" class="xb${m===pm?' on':''}" data-a="pmode" data-m="${m}">${PMN[m]}</button>`).join('')}</div>`:'';
  const photoRow=()=>pmBtn+(pm==='classic'?`<div class="rw r3"><span class="n">1.</span>${card(0)}${card(1)}</div>`
-  :pm==='split'?`<div class="rw r3 pfr"><span class="n">1.</span>${fill(`${F}chars.0.photo`,esc(B.chars[0].ph||'PHOTO'))}${fill(`${F}chars.1.photo`,esc(B.chars[1].ph||'PHOTO'))}</div>${nameRow()}`
-  :`<div class="rw r3 pfr one"><span class="n">1.</span>${fill(`${F}photoAll`,'PHOTO')}</div>${nameRow()}`);
+  :pm==='split'?`<div class="rw r3 pfr"><span class="n">1.</span>${fill(`${F}chars.0.photo`,esc(B.chars[0].ph||'PHOTO'),[0])}${fill(`${F}chars.1.photo`,esc(B.chars[1].ph||'PHOTO'),[1])}</div>${nameRow()}`
+  :`<div class="rw r3 pfr one"><span class="n">1.</span>${fill(`${F}photoAll`,'PHOTO',[0,1])}</div>${nameRow()}`);
  FXR={
   fx_chars:(no,i,tl)=>`<div class="blk rv fx${a(i+1)}" data-pin>${tl}<div class="bd">${bandTxt(F+'bands.chars',auto)}<span class="no"><span class="pin-mark">PINNED</span></span></div><div class="rws">
   <div class="hd3${pm==='split'?' sp':''}"><span>#</span><span>${sq(0)}${T(F+'chars.0.hn','','span','NAME')}</span><span>${sq(1)}${T(F+'chars.1.hn','','span','NAME')}</span></div>

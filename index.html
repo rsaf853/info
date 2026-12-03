@@ -187,8 +187,9 @@ label.av{cursor:pointer}
 /* two photos: no divider between them; the line next to # moves onto the number cell so both photos get the exact same width */.pfr:not(.one)>.c.pf{border-left:0}.pfr:not(.one)>.n{border-right:1px solid var(--line);align-self:stretch}.pfr>.c.pf{position:relative}
 .pov{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:40px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0));color:#fff;font:800 22px/1.05 var(--sans);letter-spacing:-.05em;opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease,ease),transform .35s var(--ease,ease);pointer-events:none}
 .pov span{min-width:0;overflow-wrap:anywhere}.pfr.one .pov span{flex:1}.pfr.one .pov span+span{text-align:right}
+.pov.cap{font-size:19px;line-height:1.3;letter-spacing:-.04em}.pov.cap span{flex:1;text-align:left!important}
 .pfr>.c.pf:hover .pov{opacity:1;transform:none}
-@media(max-width:759px){.pov{font-size:17px;padding:28px 10px 9px}}
+@media(max-width:759px){.pov{font-size:17px;padding:28px 10px 9px}.pov.cap{font-size:15px}}
 .pnm>.c{padding-top:2px;padding-bottom:12px}.pnm .pn{margin-top:9px}.pnm.sp>.c+.c{border-left:0}.pnm.sp>.n{border-right:1px solid var(--line)}.pnm.sp>.c{border-left:0}.pfr.one>.c.pf{grid-column:2/4}.pfr.one .av{aspect-ratio:2/1}
 /* with a picture the cell takes the picture's own shape (no cropping); empty cells keep the placeholder shape */
 .pfr{align-items:start}.pfr .av:has(img){aspect-ratio:auto;display:block}.pfr .av img{position:static;display:block;width:100%;height:auto}
@@ -358,7 +359,7 @@ let DEF=()=>({
 });
 /* a new / default variation: same two characters, empty photos */
 const AU_NEW=(base,o={})=>{const b=base||{};const ch=(b.chars||[{name:'Kai',hn:'Kai',side:'WHITE'},{name:'Ray',hn:'Ray',side:'BLACK'}]).map(c=>({name:c.name||'',hn:c.hn??c.name??'',side:c.side||'',ph:c.ph||'',photo:''}));
- return{slug:'new',photoMode:'split',photoAll:'',pair:{code:'',title:'New variation',sub:'',mv:'1.e4',diag:'knight'},bands:{chars:'',guide:'PAIR GUIDE'},chars:ch,hide:{},
+ return{slug:'new',photoMode:'split',photoAll:'',photoCap:'',pair:{code:'',title:'New variation',sub:'',mv:'1.e4',diag:'knight'},bands:{chars:'',guide:'PAIR GUIDE'},chars:ch,hide:{},
   spec:(b.spec||[{k:'AGE'},{k:'HEIGHT'}]).map(r=>({k:r.k,v:['','']})),guide:[{t:'Intro',b:'Write here.'},{t:'Relation',b:'Write here.'},{t:'Notes',b:'- Write here.'}],blocks:[{t:'fx_chars',v:0},{t:'fx_guide',v:0}],...o}};
 const CARO=base=>AU_NEW(base,{slug:'1814',pair:{code:'B12',title:'Caro-Kann Defence',sub:'Edinburgh Variation',mv:'1.e4 c6 2.d4 d5 3.Nd2 Qb6',diag:'qb6'}});
 /* build the variation list from the older page-2 / page-3 fields */
@@ -556,14 +557,17 @@ function auSection(an,pg){
  const card=k=>`<div class="c pc">${photo(`${F}chars.${k}.photo`,esc(B.chars[k].ph||'PHOTO'))}<div class="pn">${T(`${F}chars.${k}.name`,'')}</div>${live()?`<div class="phl"><span class="k">PHOTO TEXT</span>${T(`${F}chars.${k}.ph`,'v','div','PHOTO')}</div>`:''}</div>`;
  /* character photos: classic (photo + name), split (two photos filling the row), one (one big photo across both) */
  const pm=PM.includes(B.photoMode)?B.photoMode:'classic';
- const nmo=ks=>live()?'':`<div class="pov">${ks.map(k=>`<span>${esc(B.chars[k].name||'')}</span>`).join('')}</div>`;
+ const cap=(B.photoCap||'').trim();
+ /* hover text: TWO PHOTOS shows that photo's name; ONE PHOTO shows the sentence written for it (falls back to both names) */
+ const nmo=ks=>live()?'':ks.length>1&&cap?`<div class="pov cap"><span>${esc(cap)}</span></div>`:`<div class="pov">${ks.map(k=>`<span>${esc(B.chars[k].name||'')}</span>`).join('')}</div>`;
+ const capRow=()=>live()?`<div class="rw pcap"><span class="n"></span><div class="c"><span class="k">HOVER TEXT</span>${T(F+'photoCap','v','div','One sentence shown over the photo')}</div></div>`:'';
  const fill=(p,ph,ks)=>`<div class="c pf">${photo(p,ph)}${ks?nmo(ks):''}</div>`;
  /* TWO PHOTOS / ONE PHOTO: names appear over the photo on hover (view), and as a big editable row under it (edit mode) */
  const nameRow=()=>!live()?'':`<div class="rw r3 pnm${pm==='split'?' sp':''}"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${T(`${F}chars.${k}.name`,'','span','Name')}</div></div>`).join('')}</div>`;
  const pmBtn=live()?`<div class="pmc ctl">${PM.map(m=>`<button type="button" class="xb${m===pm?' on':''}" data-a="pmode" data-m="${m}">${PMN[m]}</button>`).join('')}</div>`:'';
  const photoRow=()=>pmBtn+(pm==='classic'?`<div class="rw r3"><span class="n">1.</span>${card(0)}${card(1)}</div>`
   :pm==='split'?`<div class="rw r3 pfr"><span class="n">1.</span>${fill(`${F}chars.0.photo`,esc(B.chars[0].ph||'PHOTO'),[0])}${fill(`${F}chars.1.photo`,esc(B.chars[1].ph||'PHOTO'),[1])}</div>${nameRow()}`
-  :`<div class="rw r3 pfr one"><span class="n">1.</span>${fill(`${F}photoAll`,'PHOTO',[0,1])}</div>${nameRow()}`);
+  :`<div class="rw r3 pfr one"><span class="n">1.</span>${fill(`${F}photoAll`,'PHOTO',[0,1])}</div>${capRow()}${nameRow()}`);
  FXR={
   fx_chars:(no,i,tl)=>`<div class="blk rv fx${a(i+1)}" data-pin>${tl}<div class="bd">${bandTxt(F+'bands.chars',auto)}<span class="no"><span class="pin-mark">PINNED</span></span></div><div class="rws">
   <div class="hd3${pm==='split'?' sp':''}"><span>#</span><span>${sq(0)}${T(F+'chars.0.hn','','span','NAME')}</span><span>${sq(1)}${T(F+'chars.1.hn','','span','NAME')}</span></div>

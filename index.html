@@ -210,7 +210,7 @@ label.av{cursor:pointer}
 .vctl{position:absolute;right:0;top:9px;gap:2px}
 .edit:not(.prev) .vr{padding-right:74px}
 .edit:not(.prev) .vl .addb{margin-top:10px}
-[data-home]{cursor:pointer}[data-home] .nm{transition:opacity .2s}[data-home]:hover .nm{opacity:.6}
+[data-home]{cursor:pointer}[data-home] .nm{transition:opacity .2s}[data-home]:hover .nm{opacity:.6}[data-home] .pt .t{transition:opacity .2s}[data-home]:hover .pt .t{opacity:.6}
 .auh{display:flex;gap:20px;align-items:flex-end;margin-bottom:22px}
 .auh .dg{width:96px;flex:none}.auh .pt{min-width:0}
 /* the notation shows only in the variations list; on the page itself it is edited in edit mode only */
@@ -221,7 +221,7 @@ label.av{cursor:pointer}
  .W.vx{grid-template-columns:230px minmax(0,1fr);max-width:980px}
  .W.vx .side{position:sticky;top:44px;align-self:start}.edit .W.vx .side{top:64px}
  .W.vx .side>.L{position:static}
- .W.vx .L .id .av{width:144px;height:144px;margin-bottom:18px}.W.vx .nm{font-size:31px}.W.vx .hdl{font-size:11.5px;margin-top:7px}
+ .W.vx .L .id .av{width:144px;height:144px;margin-bottom:18px}.W.vx .hdl{font-size:11.5px;margin-top:7px}
  .vr .mv{font-size:12.5px}.vr::before{top:13.2px}
 }
 @media(max-width:759px){
@@ -244,6 +244,11 @@ label.av{cursor:pointer}
  .vtg{display:flex;justify-content:space-between;width:100%;padding:10px 0;border:0;background:none;font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);cursor:pointer}
  .vtg i{font-style:normal;display:inline-block;transition:transform .3s}.vl.open .vtg i{transform:rotate(180deg)}
 }
+/* variation page: opening header in the left column (diagram on top, then ECO, title, variation) */
+.L .auh{margin:0}
+.nm{font-size:24px}.L .pt .t{font-size:24px;line-height:1.1;letter-spacing:-.05em}
+@media(min-width:760px){.W.vx .nm{font-size:24px}.L .auh{display:block}.L .auh .dg{width:144px;margin-bottom:18px}.L .pt .l{font-size:10px}.L .pt .s{font-size:12px;margin-top:3px}}
+@media(max-width:759px){.nm{font-size:22px}.L .pt .t{font-size:22px}.L .auh .dg{width:84px}.L .auh{align-items:center}}
 /* ---------- highlight styles (==text== is style 1; =={2}text== … =={6}text==) ---------- */
 .md mark.h2{background:var(--fg);color:var(--bg);border-bottom:0}
 .md mark.h3{background:none;border-bottom:2px solid var(--fg);padding:0 .08em}
@@ -289,6 +294,19 @@ label.av{cursor:pointer}
 .bx-q3 small,.bx-q4 small,.bx-q5 small,.bx-q6 small{display:block;margin-top:9px;font:600 10px var(--sans);color:var(--mut)}.bx-q4 small{color:inherit;opacity:.55}
 /* attribution: italic, no letter spacing (all quote styles) */
 .bx-q small{letter-spacing:0;font-style:italic;font-size:11px}
+/* COMMENTS block: two columns, one per character */
+.bb-voices{padding:0}.bx-vc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line)}.bx-vc>.vcc{background:var(--bg)}
+.vcc{padding-bottom:18px}
+.vcp img{display:block;width:100%;height:auto}
+.vcp .av{width:100%;max-width:none;height:auto;aspect-ratio:4/5}.vcp .av:has(img){aspect-ratio:auto;display:block}.vcp .av img{position:static;display:block;width:100%;height:auto}.vcp .av i{display:none}
+.vch{display:flex;align-items:center;gap:7px;padding:9px 14px;border-bottom:1px solid var(--line);font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.vq{display:inline-block;flex:none;width:7px;height:7px;border:1.5px solid var(--fg);background:#fff}.vq.b{background:#000}
+.vcm{padding:13px 14px 0}
+.vcw{font:700 12.5px/1.35 var(--sans);letter-spacing:-.03em}.vcw .vq{margin:0 8px 1px 0;vertical-align:middle}
+.vcn{font-weight:400;font-style:italic;color:var(--mut);font-size:11.5px;letter-spacing:-.01em}
+.vcs{margin:6px 0 0 3px;padding:0 0 2px 12px;border-left:1px solid var(--fg);color:var(--mut);font-size:12px;line-height:1.6;letter-spacing:-.02em}
+.vcc .addb{margin:12px 14px 0;width:calc(100% - 28px)}
+@media(max-width:759px){.vcp img,.vcp .av:has(img) img{max-height:420px;object-fit:cover}.bx-vc{grid-template-columns:minmax(0,1fr);background:var(--fg)}}
 .bx-lk a{display:grid;grid-template-columns:1fr auto;padding:12px 0;border-top:1px solid var(--line);font:800 18px var(--sans);letter-spacing:-.04em}.bx-lk a:first-child{border-top:0}.bx-lk a span{color:var(--mut);font-weight:500}.bx-lk a:hover{background:var(--fg);color:var(--bg);padding-left:8px;padding-right:8px}.bx-lk a:hover span{color:inherit}
 .bx-lk .bxlk{padding:8px 0;border-top:1px solid var(--line);font:800 16px var(--sans)}.bxu{color:var(--mut);font:500 12px var(--sans);margin-left:8px}
 .bx-lkb{display:flex;flex-wrap:wrap;gap:6px}.bx-lkb a,.bx-lkb .bxlk{border:1px solid var(--fg);padding:6px 14px;font:800 11px var(--sans);letter-spacing:.1em}.bx-lkb a:hover{background:var(--fg);color:var(--bg)}
@@ -462,6 +480,7 @@ const BT={
  image:{n:'IMAGE',d:'full width, any height, light and dark picture',v:['FULL WIDTH','FRAMED','WITH CAPTION'],band:'IMAGE',mk:()=>({src:'',srcD:'',h:260,mh:200,fx:50,fy:50,mfx:50,mfy:50,cap:'',sub:''})},
  pair:{n:'IMAGE PAIR',d:'two pictures',v:['SQUARE','WIDE'],band:'PICTURES',mk:()=>({a:{src:'',srcD:'',cap:''},b:{src:'',srcD:'',cap:''}})},
  links:{n:'LINKS',d:'where to go',v:['ROWS','BUTTONS'],band:'LINKS',mk:()=>({rows:[{t:'Label',u:'https://'}]})},
+ voices:{n:'COMMENTS',d:'what others say about each of the two',v:['TWO COLUMNS'],band:'COMMENTS',mk:()=>({a:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]},b:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]}})},
  chars:{n:'CHARACTERS',d:'compare table of the two characters',v:['COMPARE TABLE'],band:'CHARACTERS',mk:()=>({})},
  fx_dday:{n:'D-DAY',fx:1,band:'D-DAY',v:['-'],mk:()=>({})},
  fx_about:{n:'ABOUT',fx:1,band:'ABOUT',v:['-'],mk:()=>({})},
@@ -490,6 +509,13 @@ function blockBody(pg,i,b){const P=`${BP(pg)}.${i}.d.`,d=b.d||{},L=live(),v=b.v|
  case 'kv':{const rows=d.rows||[];
   if(v===1)return`<div class="bx-kvg">${rows.map((r,k)=>`<div><span class="bk">${T(P+`rows.${k}.k`,'','span','KEY')}</span><b>${T(P+`rows.${k}.v`,'','span','value')}</b>${rowCtl(rows,k)}</div>`).join('')}</div>${addRow('ADD ROW')}`;
   return`<dl class="bx-kv">${rows.map((r,k)=>`<div class="r"><dt>${T(P+`rows.${k}.k`,'','span','KEY')}</dt><dd>${T(P+`rows.${k}.v`,'','span','value')}${rowCtl(rows,k)}</dd></div>`).join('')}</dl>${addRow('ADD ROW')}`}
+ case 'voices':{/* two columns, one per character: optional photo, then comments with the speaker set apart (square = that character's mark) */
+  const X=pg>=10?PB(pg):(S.au[0]||S),C=X.chars||[];
+  const side=(k,c)=>{const sd=d[k]||{},rows=sd.rows||[],Q=P+k+'.';
+   const ctl=r=>L?`<span class="ctl bxrc"><button type="button" class="xb" data-bk="rmv" ${bAttr(pg,i,` data-s="${k}" data-r="${r}" data-d="-1"`)} ${r===0?'disabled':''}>↑</button><button type="button" class="xb" data-bk="rmv" ${bAttr(pg,i,` data-s="${k}" data-r="${r}" data-d="1"`)} ${r===rows.length-1?'disabled':''}>↓</button><button type="button" class="xb" data-bk="rdel" ${bAttr(pg,i,` data-s="${k}" data-r="${r}"`)}>×</button></span>`:'';
+   const pic=L?`<div class="vcp">${photo(Q+'photo','PHOTO')}</div>`:sd.photo?`<div class="vcp"><img src="${esc(sd.photo)}" alt="" draggable="false"></div>`:'';
+   return`<div class="vcc">${pic}<div class="vch"><i class="vq${c?' b':''}"></i>${esc((C[c]||{}).name||'')}</div><div class="vcl">${rows.map((r,j)=>`<div class="vcm"><div class="vcw"><i class="vq${c?' b':''}"></i>${T(Q+`rows.${j}.w`,'','span','Name')}${(L||r.n)?` <span class="vcn">${T(Q+`rows.${j}.n`,'','span','note')}</span>`:''}${ctl(j)}</div><div class="vcs">${T(Q+`rows.${j}.s`,'','span','What they said.')}</div></div>`).join('')}</div>${L?`<button type="button" class="addb" data-bk="radd" ${bAttr(pg,i,` data-s="${k}"`)}>+ ADD COMMENT</button>`:''}</div>`};
+  return`<div class="bx-vc">${side('a',0)}${side('b',1)}</div>`}
  case 'quote':return`<blockquote class="bx-q bx-q${(v>=0&&v<6?v:0)+1}"><span class="qt">${T(P+'q','','span','Quotation')}</span><small>— ${T(P+'by','','span','Name')}</small></blockquote>`;
  case 'links':{const rows=d.rows||[];
   const lab=(r,k)=>`${T(P+`rows.${k}.t`,'','span','Label')} <span class="bxu">${T(P+`rows.${k}.u`,'','span','https://')}</span>`;
@@ -554,7 +580,7 @@ function pageAll(an){
  if(cur<0){meFX(an);main=blocksHtml(1,1,an)}
  else main=auSection(an,pg);
  const home=cur>=0?' data-home title="Profile"':'';
- return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}"><div class="id"${home}>${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}</aside>${varList(an)}</div>
+ return `<div class="W vx${cur<0?' p1':''}"><div class="side"><aside class="L${a(0)}">${cur<0?`<div class="id">${photo('avatar','PHOTO')}<div>${T('name','nm','h1')}${T('handle','hdl','div')}</div></div>${MDF('bio','bio')}`:`<div class="vhd"${home}>${AUH}</div>`}</aside>${varList(an)}</div>
  <section class="Rt">${main}</section>
  ${foot(an)}</div>`}
 function titleBlock(F,P){
@@ -595,8 +621,10 @@ function auSection(an,pg){
  const dk=DIAG[B.pair.diag]?B.pair.diag:'knight';
  const dgc=live()?`<button type="button" class="xb dgb ctl" data-a="diag" title="Change diagram">◇ ${esc(DIAG[dk].n)} · ${DKEYS.indexOf(dk)+1}/${DKEYS.length}</button>`:'';
  const slug=live()?`<div class="slg ctl"><span class="k">ADDRESS</span>#/${T(F+'slug','','span','slug')}</div>`:'';
- return `<div class="auh${a(1)}"><div class="dg" role="img" aria-label="${esc(DIAG[dk].n)} diagram">${diagSVG(dk,ini(c0,'K'),ini(c1,'R'))}</div><div class="pt">${dgc}${titleBlock(F,B.pair)}${slug}</div></div>
- ${blocksHtml(pg,1,an)}`}
+ /* the opening header (diagram, ECO, title) sits in the left column, where the profile shows on the profile page */
+ AUH=`<div class="auh"><div class="dg" role="img" aria-label="${esc(DIAG[dk].n)} diagram">${diagSVG(dk,ini(c0,'K'),ini(c1,'R'))}</div><div class="pt">${dgc}${titleBlock(F,B.pair)}${slug}</div></div>`;
+ return blocksHtml(pg,1,an)}
+let AUH='';
 function foot(an){
  const a=an?` a" style="--i:6`:'';
  const lg=`<span><button class="lg" id="lg" aria-label="login">#</button></span>`;
@@ -798,9 +826,10 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!l
  if(k==='tab'){BUI.tab=b.dataset.t;paint();return}
  if(k==='clrd'){blk.d.srcD='';paint();return}
  if(k==='fx'){const r=b.getBoundingClientRect(),x=Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))),y=Math.round(Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100)));if(BUI.tab==='m'){blk.d.mfx=x;blk.d.mfy=y}else{blk.d.fx=x;blk.d.fy=y}paint();return}
- if(k==='radd'){const t=blk.t,rows=blk.d.rows=blk.d.rows||[];rows.push(t==='kv'?{k:'KEY',v:'value'}:t==='links'?{t:'Label',u:'https://'}:{t:'New',n:'Text',c:0});paint();return}
- if(k==='rdel'){blk.d.rows.splice(+b.dataset.r,1);paint();return}
- if(k==='rmv'){const r=+b.dataset.r,j=r+ +b.dataset.d,rows=blk.d.rows;if(j>=0&&j<rows.length)[rows[r],rows[j]]=[rows[j],rows[r]];paint();return}
+ const RS=b.dataset.s?(blk.d[b.dataset.s]=blk.d[b.dataset.s]||{rows:[]}):blk.d;
+ if(k==='radd'){const t=blk.t,rows=RS.rows=RS.rows||[];rows.push(t==='kv'?{k:'KEY',v:'value'}:t==='links'?{t:'Label',u:'https://'}:t==='voices'?{w:'Name',n:'',s:'What they said.'}:{t:'New',n:'Text',c:0});paint();return}
+ if(k==='rdel'){RS.rows.splice(+b.dataset.r,1);paint();return}
+ if(k==='rmv'){const r=+b.dataset.r,j=r+ +b.dataset.d,rows=RS.rows;if(j>=0&&j<rows.length)[rows[r],rows[j]]=[rows[j],rows[r]];paint();return}
  if(k==='ck'){const r=blk.d.rows[+b.dataset.r];r.c=r.c?0:1;paint();return}
 });
 app.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('input[data-bs]');if(!r)return;const pg=+r.dataset.pg,i=+r.dataset.bi,blk=(BA(pg)||[])[i];if(!blk)return;blk.d[r.dataset.bs]=+r.value;

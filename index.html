@@ -96,7 +96,7 @@ label.av{cursor:pointer}
 .dd .fn{font:900 clamp(56px,17vw,66px)/.95 "Pretendard Static",var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--fg);background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% var(--p,0%) no-repeat;-webkit-background-clip:text;background-clip:text;display:inline-block;padding-right:.04em}
 .dm{display:flex;justify-content:space-between;margin-top:6px;font:500 11px var(--sans);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.dm b{color:var(--fg);font-weight:600}
 .hd3{display:grid;grid-template-columns:30px 1fr 1fr;border-bottom:1px solid var(--fg);font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.hd3>span{padding:6px 12px;display:flex;gap:6px;align-items:center;min-width:0}.hd3>span+span{border-left:1px solid var(--line)}
+.hd3>span{padding:6px 12px;display:flex;gap:6px;align-items:center;min-width:0}.hd3>span+span{border-left:1px solid var(--line)}.hd3.sp>span+span+span{border-left:0}
 .pin-mark{display:none;color:var(--fg)}.pin .pin-mark{display:inline}
 .pn{display:flex;align-items:center;gap:8px;margin-top:9px;font:800 18px/1.05 var(--sans);letter-spacing:-.05em}
 .rw .av{width:100%;height:auto;aspect-ratio:1/1;max-width:170px}
@@ -559,7 +559,7 @@ function auSection(an,pg){
   :`<div class="rw r3 pfr one"><span class="n">1.</span>${fill(`${F}photoAll`,'PHOTO')}</div>${nameRow()}`);
  FXR={
   fx_chars:(no,i,tl)=>`<div class="blk rv fx${a(i+1)}" data-pin>${tl}<div class="bd">${bandTxt(F+'bands.chars',auto)}<span class="no"><span class="pin-mark">PINNED</span></span></div><div class="rws">
-  <div class="hd3"><span>#</span><span>${sq(0)}${T(F+'chars.0.hn','','span','NAME')}</span><span>${sq(1)}${T(F+'chars.1.hn','','span','NAME')}</span></div>
+  <div class="hd3${pm==='split'?' sp':''}"><span>#</span><span>${sq(0)}${T(F+'chars.0.hn','','span','NAME')}</span><span>${sq(1)}${T(F+'chars.1.hn','','span','NAME')}</span></div>
   ${photoRow()}
   <div class="drop"><div class="in">${spec}<button class="addb" data-a="addspec" style="margin:0 12px 10px;width:calc(100% - 24px)">+ ADD ROW</button></div></div></div></div>`,
   fx_guide:(no,i,tl)=>gHide?`<button class="addb" data-a="showguide" style="margin:0 0 14px">+ RESTORE PAIR GUIDE BLOCK</button>`:`<div class="blk fx${a(i+1)}">${tl}<div class="bd">${bandTxt(F+'bands.guide','PAIR GUIDE')}</div><div class="rws">${guide}</div><button class="addb" data-a="addguide">+ ADD SECTION</button></div>`

@@ -184,7 +184,8 @@ label.av{cursor:pointer}
 .nx.nxe{cursor:default;gap:6px}.nx.nxe:hover{background:none;color:inherit;padding-left:0;padding-right:0}
 .nxa{display:inline-grid;place-items:center;min-width:22px;height:20px;border:1px solid var(--fg);font-size:11px}.nxa:hover{background:var(--fg);color:var(--bg)}
 .pfr>.c.pf{padding:0}.pfr .av{width:100%;max-width:none;height:auto;aspect-ratio:1/1}.pfr .av i{display:none}
-/* two photos: no divider between them; the line next to # moves onto the number cell so both photos get the exact same width */.pfr:not(.one)>.c.pf{border-left:0}.pfr:not(.one)>.n{border-right:1px solid var(--line);align-self:stretch}.pcv>.c{font:700 15px/1.45 var(--sans);letter-spacing:-.03em;padding:12px 12px 13px}
+/* two photos: no divider between them; the line next to # moves onto the number cell so both photos get the exact same width */.pfr:not(.one)>.c.pf{border-left:0}.pfr:not(.one)>.n{border-right:1px solid var(--line);align-self:stretch}/* photo row right above the folded rows: no light line under the photo (it showed as a gap above the frame); the line moves to the first opened row */.pfr:has(+.drop){border-bottom:0}.pfr+.drop>.in>:first-child{border-top:1px solid var(--line)}
+.pcv>.c{font:700 15px/1.45 var(--sans);letter-spacing:-.03em;padding:12px 12px 13px}
 .pnm>.c{padding-top:2px;padding-bottom:12px}.pnm .pn{margin-top:9px}.pnm.sp>.c+.c{border-left:0}.pnm.sp>.n{border-right:1px solid var(--line)}.pnm.sp>.c{border-left:0}.pfr.one>.c.pf{grid-column:2/4}.pfr.one .av{aspect-ratio:2/1}
 /* with a picture the cell takes the picture's own shape (no cropping); empty cells keep the placeholder shape */
 .pfr{align-items:start}.pfr .av:has(img){aspect-ratio:auto;display:block}.pfr .av img{position:static;display:block;width:100%;height:auto}
@@ -194,7 +195,7 @@ label.av{cursor:pointer}
 /* ---------- one page: profile + variations (left), profile blocks or the chosen variation (right) ---------- */
 .side>.L{margin-bottom:0}
 .vl{margin-top:26px}
-.vh{font:600 10px var(--sans);letter-spacing:.16em;color:var(--mut);margin-bottom:6px;text-transform:uppercase}
+.vh{font:600 12px var(--sans);letter-spacing:-.01em;color:var(--mut);margin-bottom:6px}
 .vls{border-bottom:1px solid var(--line)}
 .vw{position:relative}
 .vr{display:block;padding:11px 0;border-top:1px solid var(--line)}
@@ -218,7 +219,6 @@ label.av{cursor:pointer}
  .W.vx{grid-template-columns:230px minmax(0,1fr);max-width:980px}
  .W.vx .side{position:sticky;top:44px;align-self:start}.edit .W.vx .side{top:64px}
  .W.vx .side>.L{position:static}
- .W.vx .vh{display:none}
 }
 @media(max-width:759px){
  .W.vx{display:flex;flex-direction:column}
@@ -524,7 +524,7 @@ function varList(an){
  const rows=S.au.map((v,i)=>{const P=v.pair||{},mv=P.mv||P.title||v.slug;
   const ctl=L?`<span class="vctl ctl"><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="-1"${i===0?' disabled':''} aria-label="move up">↑</button><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="1"${i===n-1?' disabled':''} aria-label="move down">↓</button><button type="button" class="xb" data-a="auRm" data-i="${i}" aria-label="delete">×</button></span>`:'';
   return`<div class="vw"><a class="vr${i===cur?' on':''}${i===nx?' nxt':''}" href="#/${esc(v.slug)}"><span class="mv"><span class="nl">NEXT</span>${arrowMv(mv)}</span><span class="s">${esc([P.title,v.slug].filter(Boolean).join(' · '))}</span></a>${ctl}</div>`}).join('');
- return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','VARIATIONS')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><span>ALL ${n}</span><i>▾</i></button></nav>`}
+ return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','Variations')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><span>ALL ${n}</span><i>▾</i></button></nav>`}
 function pageAll(an){
  const a=i=>an?` a" style="--i:${i}`:'"';
  if(cur>=S.au.length)cur=-1;

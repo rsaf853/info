@@ -41,12 +41,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;user-select
 .mv .Rt>.blk{animation:mvF .2s both;animation-delay:calc(var(--j,0)*.09s + .1s)}
 .mv .Rt>.blk>:not(.bd):not(.bxtb){animation:mvU .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j,0)*.09s + .5s)}
 .mv .Rt>.bxd,.mv .Rt>.blk.nob>*,.mv .Rt>.blk.frl>*{animation:mvU .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j,0)*.09s + .2s)}
-/* profile <-> opening: a checkerboard sweeps across */
-.tiles{position:fixed;inset:0;z-index:100;display:grid;pointer-events:none;overflow:hidden}
-.tiles i{background:var(--fg);transform:scale(0);animation:tile .7s cubic-bezier(.6,0,.3,1) both;animation-delay:calc(var(--d)*.028s)}
-.tiles i.o{background:none}
-@keyframes tile{0%{transform:scale(0)}45%,55%{transform:scale(1.02)}100%{transform:scale(0)}}
-@media(prefers-reduced-motion:reduce){.mv *,.tiles{animation:none!important}.tiles{display:none}}
+@media(prefers-reduced-motion:reduce){.mv *{animation:none!important}}
 /* ---- edit bar ---- */
 .eb{display:none;position:sticky;top:0;z-index:20;align-items:center;gap:8px;padding:8px 18px;background:var(--fg);color:var(--bg);font:600 10px var(--sans);letter-spacing:.1em}
 .edit .eb{display:flex}
@@ -769,11 +764,11 @@ function paint(an=false){
 function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
  /* old addresses still work: #/pair → first variation, #/pair2 → second */
  if(h==='pair'||h==='pair2'){const v=S.au[h==='pair'?0:1];location.replace(v?'#/'+v.slug:'#/');return}
- const was=cur,nx=h?S.au.findIndex(v=>v.slug===h):-1;
+ const nx=h?S.au.findIndex(v=>v.slug===h):-1;
  /* first load: everything rises in. Later page changes play the MOVE: the left column stays, the diagram plays its move,
-    the black bands draw in one after another. Crossing between the profile and an opening adds the checkerboard sweep. */
+    the black bands draw in one after another. */
  const show=()=>{cur=nx;if(!routed||editing||RM()){paint(!routed)}else{paint(false);moveIn()}routed=true;window.scrollTo(0,0)};
- if(routed&&!editing&&!RM()&&(was<0)!==(nx<0))tiles(show);else show()}
+ show()}
 let routed=false,mvT=0;
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function moveIn(){const app=$('#app');
@@ -781,10 +776,6 @@ function moveIn(){const app=$('#app');
  app.querySelectorAll('.Rt>.blk,.Rt>.bxd').forEach((b,j)=>b.style.setProperty('--j',j));
  app.classList.remove('mv');void app.offsetWidth;app.classList.add('mv');
  clearTimeout(mvT);mvT=setTimeout(()=>{app.classList.remove('mv');app.querySelectorAll('.dg .ln[pathLength]').forEach(l=>l.removeAttribute('pathLength'))},2200)}
-function tiles(then){const t=document.createElement('div'),Z=64,cols=Math.ceil(innerWidth/Z),rows=Math.ceil(innerHeight/Z);
- t.className='tiles';t.style.gridTemplateColumns=`repeat(${cols},${Z}px)`;t.style.gridTemplateRows=`repeat(${rows},${Z}px)`;
- let h='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)h+=`<i style="--d:${x+y}"${(x+y)%2?'':' class="o"'}></i>`;t.innerHTML=h;document.body.appendChild(t);
- const span=(cols+rows)*28;setTimeout(then,span*.5+300);setTimeout(()=>t.remove(),span+800)}
 const goAU=i=>{location.hash=i<0?'#/':'#/'+S.au[i].slug};
 function flash(m,ms=2500){$('#ebm').textContent=m;clearTimeout(ft);ft=setTimeout(()=>$('#ebm').textContent='EDIT MODE',ms)}
 

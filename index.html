@@ -234,7 +234,7 @@ label.av{cursor:pointer}
 .auh .dgb{margin:0 0 8px}
 .slg{display:none;align-items:baseline;gap:6px;margin-top:10px;font:600 11px var(--sans)}.edit:not(.prev) .slg{display:flex}.slg .k{margin:0}
 @media(min-width:760px){
- .W.vx{grid-template-columns:230px minmax(0,1fr);max-width:1062px}.W.vx.p1>.Rt{max-width:638px}
+ .W.vx{grid-template-columns:230px minmax(0,1fr);max-width:1062px}.W.vx.p1{max-width:980px}
  .W.vx .side{position:sticky;top:44px;align-self:start}.edit .W.vx .side{top:64px}
  .W.vx .side>.L{position:static}
  .W.vx .L .id .av{width:144px;height:144px;margin-bottom:18px}.W.vx .hdl{font-size:11.5px;margin-top:7px}
@@ -767,10 +767,13 @@ function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
  const nx=h?S.au.findIndex(v=>v.slug===h):-1;
  /* first load: everything rises in. Later page changes play the MOVE: the left column stays, the diagram plays its move,
     the black bands draw in one after another. */
- const show=()=>{cur=nx;if(!routed||editing||RM()){paint(!routed)}else{paint(false);moveIn()}routed=true;window.scrollTo(0,0)};
+ const show=()=>{const oW=$('#app .W'),ow=oW&&getComputedStyle(oW).maxWidth;cur=nx;if(!routed||editing||RM()){paint(!routed)}else{paint(false);moveIn();slideW(ow)}routed=true;window.scrollTo(0,0)};
  show()}
 let routed=false,mvT=0;
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* profile and opening pages have different widths: ease from the old width to the new one so the columns glide sideways */
+function slideW(ow){const W=$('#app .W'),nw=W&&getComputedStyle(W).maxWidth;if(!W||!ow||ow===nw||ow==='none'||nw==='none')return;
+ W.animate([{maxWidth:ow},{maxWidth:nw}],{duration:650,easing:'cubic-bezier(.65,0,.25,1)'})}
 function moveIn(){const app=$('#app');
  app.querySelectorAll('.dg .ln:not(.dsh)').forEach(l=>l.setAttribute('pathLength','1'));
  app.querySelectorAll('.Rt>.blk,.Rt>.bxd').forEach((b,j)=>b.style.setProperty('--j',j));

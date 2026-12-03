@@ -556,9 +556,9 @@ function auSection(an,pg){
  const capRow=()=>live()?`<div class="rw pcap"><span class="n"></span><div class="c"><span class="k">ONE LINE</span>${T(F+'photoCap','v','div','One sentence (shown instead of the names)')}</div></div>`:'';
  const fill=(p,ph)=>`<div class="c pf">${photo(p,ph)}</div>`;
  /* TWO PHOTOS / ONE PHOTO: names (or, for ONE PHOTO, the one-line sentence) sit at the top of the rows that open below the photo; edit mode edits them under the photo */
- const nameRow=()=>!live()?'':`<div class="rw r3 pnm${pm==='split'?' sp':''}"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${T(`${F}chars.${k}.name`,'','span','Name')}</div></div>`).join('')}</div>`;
+ const nameRow=()=>!live()?'':`<div class="rw r3 pnm"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${T(`${F}chars.${k}.name`,'','span','Name')}</div></div>`).join('')}</div>`;
  const openRow=()=>live()||pm==='classic'?'':pm==='one'&&cap?`<div class="rw pcap pcv"><span class="n"></span><div class="c">${esc(cap)}</div></div>`
-  :`<div class="rw r3 pnm${pm==='split'?' sp':''}"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${esc(B.chars[k].name||'')}</div></div>`).join('')}</div>`;
+  :`<div class="rw r3 pnm"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${esc(B.chars[k].name||'')}</div></div>`).join('')}</div>`;
  const pmBtn=live()?`<div class="pmc ctl">${PM.map(m=>`<button type="button" class="xb${m===pm?' on':''}" data-a="pmode" data-m="${m}">${PMN[m]}</button>`).join('')}</div>`:'';
  const photoRow=()=>pmBtn+(pm==='classic'?`<div class="rw r3"><span class="n">1.</span>${card(0)}${card(1)}</div>`
   :pm==='split'?`<div class="rw r3 pfr"><span class="n">1.</span>${fill(`${F}chars.0.photo`,esc(B.chars[0].ph||'PHOTO'))}${fill(`${F}chars.1.photo`,esc(B.chars[1].ph||'PHOTO'))}</div>${nameRow()}`

@@ -208,6 +208,9 @@ label.av{cursor:pointer}
 .avm{display:none;gap:4px;margin:0 0 10px;flex-wrap:wrap}.edit:not(.prev) .avm{display:flex}.avm .xb.on{background:var(--fg);color:var(--bg)}
 /* profile photo at its own proportions (width stays, height follows the picture) */
 .L .id.nat .av:has(img){height:auto!important;display:block}.L .id.nat .av img{position:static;display:block;width:100%;height:auto}
+.pmsp{width:1px;background:var(--line);margin:0 6px}
+/* PHOTO + NAME at the picture's own proportions */
+.pc.nat .av:has(img){aspect-ratio:auto;display:block}.pc.nat .av img{position:static;display:block;width:100%;height:auto}
 .pmc{display:none;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.edit:not(.prev) .pmc{display:flex}.pmc .xb.on{background:var(--fg);color:var(--bg)}
 @media(min-width:760px){.L.pr .dg{width:112px;margin-bottom:16px}.pt .l{font-size:10px}.pt .t{font-size:21px}.pt .s{font-size:12px}}
 
@@ -723,7 +726,7 @@ function auSection(an,pg){
  const c0=B.chars[0].name||'',c1=B.chars[1].name||'',auto=`${U(c0)} & ${U(c1)} · CHARACTERS`;
  const spec=B.spec.map((r,i)=>`<div class="rw r3 sp3" style="--i:${i}"><span class="n">${i+2}.${mv('spec',i,B.spec.length)}</span><div class="c"><span class="k"${live()?' contenteditable="true"':''} data-p="${F}spec.${i}.k">${esc(r.k)}</span>${MDF(`${F}spec.${i}.v.0`,'v',true)}</div><div class="c"><span class="k">${esc(r.k)}</span>${MDF(`${F}spec.${i}.v.1`,'v',true)}</div></div>`).join('');
  const guide=B.guide.map((g,i)=>`<div class="rw"><span class="n">${i+1}.${mv('guide',i,B.guide.length)}</span><div class="c">${T(`${F}guide.${i}.t`,'gh','h3','Title')}${MDF(`${F}guide.${i}.b`,'gp')}</div></div>`).join('');
- const card=k=>`<div class="c pc">${photo(`${F}chars.${k}.photo`,esc(B.chars[k].ph||'PHOTO'))}<div class="pn">${T(`${F}chars.${k}.name`,'')}</div>${live()?`<div class="phl"><span class="k">PHOTO TEXT</span>${T(`${F}chars.${k}.ph`,'v','div','PHOTO')}</div>`:''}</div>`;
+ const card=k=>`<div class="c pc${B.photoNat?' nat':''}">${photo(`${F}chars.${k}.photo`,esc(B.chars[k].ph||'PHOTO'))}<div class="pn">${T(`${F}chars.${k}.name`,'')}</div>${live()?`<div class="phl"><span class="k">PHOTO TEXT</span>${T(`${F}chars.${k}.ph`,'v','div','PHOTO')}</div>`:''}</div>`;
  /* character photos: classic (photo + name), split (two photos filling the row), one (one big photo across both) */
  const pm=PM.includes(B.photoMode)?B.photoMode:'classic';
  const cap=(B.photoCap||'').trim();
@@ -733,7 +736,7 @@ function auSection(an,pg){
  const nameRow=()=>!live()?'':`<div class="rw r3 pnm"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${T(`${F}chars.${k}.name`,'','span','Name')}</div></div>`).join('')}</div>`;
  const openRow=()=>live()||pm==='classic'?'':pm==='one'?`<div class="rw pcap pcv"><span class="n"></span><div class="c"><div class="pn">${esc(cap||[0,1].map(k=>B.chars[k].name||'').filter(Boolean).join(' & '))}</div></div></div>`
   :`<div class="rw r3 pnm"><span class="n"></span>${[0,1].map(k=>`<div class="c"><div class="pn">${esc(B.chars[k].name||'')}</div></div>`).join('')}</div>`;
- const pmBtn=live()?`<div class="pmc ctl">${PM.map(m=>`<button type="button" class="xb${m===pm?' on':''}" data-a="pmode" data-m="${m}">${PMN[m]}</button>`).join('')}</div>`:'';
+ const pmBtn=live()?`<div class="pmc ctl">${PM.map(m=>`<button type="button" class="xb${m===pm?' on':''}" data-a="pmode" data-m="${m}">${PMN[m]}</button>`).join('')}${pm==='classic'?`<i class="pmsp"></i>${[['0','SQUARE'],['1','ORIGINAL RATIO']].map(([m,n])=>`<button type="button" class="xb${(B.photoNat?'1':'0')===m?' on':''}" data-a="pnat" data-m="${m}">${n}</button>`).join('')}`:''}</div>`:'';
  const photoRow=()=>pmBtn+(pm==='classic'?`<div class="rw r3"><span class="n">1.</span>${card(0)}${card(1)}</div>`
   :pm==='split'?`<div class="rw r3 pfr"><span class="n">1.</span>${fill(`${F}chars.0.photo`,esc(B.chars[0].ph||'PHOTO'))}${fill(`${F}chars.1.photo`,esc(B.chars[1].ph||'PHOTO'))}</div>${nameRow()}`
   :`<div class="rw r3 pfr one"><span class="n">1.</span>${fill(`${F}photoAll`,'PHOTO')}</div>${capRow()}${nameRow()}`);
@@ -845,6 +848,7 @@ app.addEventListener('click',e=>{
   else if(a==='hideguide'){if(!confirm('Delete the PAIR GUIDE block? (you can restore it afterwards)'))return;(B.hide=B.hide||{}).guide=true}
   else if(a==='showguide'){(B.hide=B.hide||{}).guide=false}
   else if(a==='pmode')B.photoMode=b.dataset.m;
+  else if(a==='pnat')B.photoNat=b.dataset.m==='1';
   else if(a==='avnat')S.avNat=b.dataset.m==='1';
   else if(a==='diag'){const k=DKEYS.indexOf(B.pair.diag);B.pair.diag=DKEYS[(k+1)%DKEYS.length]}
   else if(a==='ddmode')S.dday.mode=S.dday.mode==='until'?'since':'until';

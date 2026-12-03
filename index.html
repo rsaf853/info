@@ -312,6 +312,16 @@ label.av{cursor:pointer}
 .vcn{font-weight:400;font-style:italic;color:var(--mut);font-size:11.5px;letter-spacing:-.01em}
 .vcs{margin:6px 0 0 3px;padding:0 0 2px 12px;border-left:1px solid var(--fg);color:var(--mut);font-size:12px;line-height:1.6;letter-spacing:-.02em}
 .vcc .addb{margin:12px 14px 0;width:calc(100% - 28px)}
+/* COMMENTS styles 1–4 (0 = rail above) */
+.v1 .vtag,.v1 .vtag *{background:var(--fg);color:var(--bg)}.v1 .vtag{display:inline-block;padding:1px 7px;font:700 11.5px/1.6 var(--sans);letter-spacing:-.01em}
+.v1 .vcs,.v2 .vcs,.v3 .vcs,.v4 .vcs{border-left:0;padding:0;margin:5px 0 0}
+.v1 .vcs{margin-top:6px}
+.v2 .vkv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 12px}.v2 .vkv .vcw{font-size:11.5px}.v2 .vkv .vcn{display:block;margin-top:2px;font-size:10.5px}.v2 .vkv .vcs{margin:0;color:var(--fg)}
+.v3 .vcs{margin:0;color:var(--fg);font-size:12.5px}.v3 .vby{margin-top:7px;text-align:right;color:var(--mut)}.v3 .vby .vcw{font-size:11.5px;font-weight:600;font-style:italic;color:var(--fg)}
+.v4 .vtop{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:end;padding:14px;border-bottom:1px solid var(--fg)}.v4 .vtop.np{grid-template-columns:minmax(0,1fr)}
+.v4 .vtop .vcp img,.v4 .vtop .vcp .av{aspect-ratio:1/1;object-fit:cover;width:100%;height:auto}.v4 .vtop .vcp .av .upl{font-size:8px}
+.v4 .vbn{font:800 20px/1.1 var(--sans);letter-spacing:-.05em}
+.v4 .bx-vc:has(.vtop:not(.np)) .vtop{min-height:117px}
 @media(max-width:759px){.vcp img,.vcp .av:has(img) img{max-height:420px;object-fit:cover}.bx-vc{grid-template-columns:minmax(0,1fr);background:var(--fg)}}
 .bx-lk a{display:grid;grid-template-columns:1fr auto;padding:12px 0;border-top:1px solid var(--line);font:800 18px var(--sans);letter-spacing:-.04em}.bx-lk a:first-child{border-top:0}.bx-lk a span{color:var(--mut);font-weight:500}.bx-lk a:hover{background:var(--fg);color:var(--bg);padding-left:8px;padding-right:8px}.bx-lk a:hover span{color:inherit}
 .bx-lk .bxlk{padding:8px 0;border-top:1px solid var(--line);font:800 16px var(--sans)}.bxu{color:var(--mut);font:500 12px var(--sans);margin-left:8px}
@@ -486,7 +496,7 @@ const BT={
  image:{n:'IMAGE',d:'full width, any height, light and dark picture',v:['FULL WIDTH','FRAMED','WITH CAPTION'],band:'IMAGE',mk:()=>({src:'',srcD:'',h:260,mh:200,fx:50,fy:50,mfx:50,mfy:50,cap:'',sub:''})},
  pair:{n:'IMAGE PAIR',d:'two pictures',v:['SQUARE','WIDE'],band:'PICTURES',mk:()=>({a:{src:'',srcD:'',cap:''},b:{src:'',srcD:'',cap:''}})},
  links:{n:'LINKS',d:'where to go',v:['ROWS','BUTTONS'],band:'LINKS',mk:()=>({rows:[{t:'Label',u:'https://'}]})},
- voices:{n:'COMMENTS',d:'what others say about each of the two',v:['TWO COLUMNS'],band:'COMMENTS',mk:()=>({a:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]},b:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]}})},
+ voices:{n:'COMMENTS',d:'what others say about each of the two',v:['RAIL','NAME TAG','KEY · VALUE','BYLINE','SMALL PHOTO'],band:'COMMENTS',mk:()=>({a:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]},b:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]}})},
  chars:{n:'CHARACTERS',d:'compare table of the two characters',v:['COMPARE TABLE'],band:'CHARACTERS',mk:()=>({})},
  fx_dday:{n:'D-DAY',fx:1,band:'D-DAY',v:['-'],mk:()=>({})},
  fx_about:{n:'ABOUT',fx:1,band:'ABOUT',v:['-'],mk:()=>({})},
@@ -520,7 +530,17 @@ function blockBody(pg,i,b){const P=`${BP(pg)}.${i}.d.`,d=b.d||{},L=live(),v=b.v|
   const side=(k,c)=>{const sd=d[k]||{},rows=sd.rows||[],Q=P+k+'.';
    const ctl=r=>L?`<span class="ctl bxrc"><button type="button" class="xb" data-bk="rmv" ${bAttr(pg,i,` data-s="${k}" data-r="${r}" data-d="-1"`)} ${r===0?'disabled':''}>↑</button><button type="button" class="xb" data-bk="rmv" ${bAttr(pg,i,` data-s="${k}" data-r="${r}" data-d="1"`)} ${r===rows.length-1?'disabled':''}>↓</button><button type="button" class="xb" data-bk="rdel" ${bAttr(pg,i,` data-s="${k}" data-r="${r}"`)}>×</button></span>`:'';
    const pic=L?`<div class="vcp">${photo(Q+'photo','PHOTO')}</div>`:sd.photo?`<div class="vcp"><img src="${esc(sd.photo)}" alt="" draggable="false"></div>`:'';
-   return`<div class="vcc">${pic}<div class="vch"><i class="vq${c?' b':''}"></i>${esc((C[c]||{}).name||'')}</div><div class="vcl">${rows.map((r,j)=>`<div class="vcm"><div class="vcw"><i class="vq${c?' b':''}"></i>${T(Q+`rows.${j}.w`,'','span','Name')}${(L||r.n)?` <span class="vcn">${T(Q+`rows.${j}.n`,'','span','note')}</span>`:''}${ctl(j)}</div><div class="vcs">${T(Q+`rows.${j}.s`,'','span','What they said.')}</div></div>`).join('')}</div>${L?`<button type="button" class="addb" data-bk="radd" ${bAttr(pg,i,` data-s="${k}"`)}>+ ADD COMMENT</button>`:''}</div>`};
+   /* column name: your own text, or the character's name when left empty */
+   const nm=L?T(Q+'name','','span',(C[c]||{}).name||'Name'):esc(sd.name||(C[c]||{}).name||''),sq=`<i class="vq${c?' b':''}"></i>`;
+   /* styles: 0 rail (square + rule), 1 name tag, 2 key | value, 3 byline, 4 small photo beside the name */
+   const who=j=>T(Q+`rows.${j}.w`,'','span','Name'),note=(r,j)=>(L||r.n)?` <span class="vcn">${T(Q+`rows.${j}.n`,'','span','note')}</span>`:'',say=j=>T(Q+`rows.${j}.s`,'','span','What they said.');
+   const row=(r,j)=>v===1?`<div class="vcm"><div class="vcw"><span class="vtag">${who(j)}</span>${note(r,j)}${ctl(j)}</div><div class="vcs">${say(j)}</div></div>`
+    :v===2?`<div class="vcm vkv"><div class="vcw">${who(j)}${(L||r.n)?`<div class="vcn">${T(Q+`rows.${j}.n`,'','span','note')}</div>`:''}${ctl(j)}</div><div class="vcs">${say(j)}</div></div>`
+    :v===3?`<div class="vcm"><div class="vcs">“${say(j)}”</div><div class="vby">— <span class="vcw">${who(j)}</span>${note(r,j)}${ctl(j)}</div></div>`
+    :v===4?`<div class="vcm"><div class="vcw">${who(j)}${note(r,j)}${ctl(j)}</div><div class="vcs">${say(j)}</div></div>`
+    :`<div class="vcm"><div class="vcw">${sq}${who(j)}${note(r,j)}${ctl(j)}</div><div class="vcs">${say(j)}</div></div>`;
+   const top=v===4?`<div class="vtop${L||sd.photo?'':' np'}">${pic}<div class="vbn">${nm}</div></div>`:`${pic}<div class="vch">${sq}${nm}</div>`;
+   return`<div class="vcc">${top}<div class="vcl">${rows.map(row).join('')}</div>${L?`<button type="button" class="addb" data-bk="radd" ${bAttr(pg,i,` data-s="${k}"`)}>+ ADD COMMENT</button>`:''}</div>`};
   return`<div class="bx-vc">${side('a',0)}${side('b',1)}</div>`}
  case 'quote':return`<blockquote class="bx-q bx-q${(v>=0&&v<6?v:0)+1}"><span class="qt">${T(P+'q','','span','Quotation')}</span><small>— ${T(P+'by','','span','Name')}</small></blockquote>`;
  case 'links':{const rows=d.rows||[];

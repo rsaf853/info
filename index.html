@@ -524,7 +524,7 @@ function varList(an){
  const rows=S.au.map((v,i)=>{const P=v.pair||{},mv=P.mv||P.title||v.slug;
   const ctl=L?`<span class="vctl ctl"><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="-1"${i===0?' disabled':''} aria-label="move up">↑</button><button type="button" class="xb" data-a="auMv" data-i="${i}" data-d="1"${i===n-1?' disabled':''} aria-label="move down">↓</button><button type="button" class="xb" data-a="auRm" data-i="${i}" aria-label="delete">×</button></span>`:'';
   return`<div class="vw"><a class="vr${i===cur?' on':''}${i===nx?' nxt':''}" href="#/${esc(v.slug)}"><span class="mv"><span class="nl">NEXT</span>${arrowMv(mv)}</span><span class="s">${esc([P.title,v.slug].filter(Boolean).join(' · '))}</span></a>${ctl}</div>`}).join('');
- return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','Variations')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><span>ALL ${n}</span><i>▾</i></button></nav>`}
+ return`<nav class="vl${an?' a" style="--i:3':''}" aria-label="variations"><div class="vh">${bandTxt('bands.vars','variations')}</div><div class="vls">${rows}</div>${L?'<button type="button" class="addb" data-a="auAdd">+ ADD VARIATION</button>':''}<button type="button" class="vtg" data-vt><span>ALL ${n}</span><i>▾</i></button></nav>`}
 function pageAll(an){
  const a=i=>an?` a" style="--i:${i}`:'"';
  if(cur>=S.au.length)cur=-1;

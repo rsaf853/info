@@ -111,6 +111,7 @@ label.av{cursor:pointer}
 /* outlined numerals use the static Black cut (only # and 0-9, embedded so it never depends on a CDN): the variable font has overlapping strokes (4, #) that show up as lines inside the outline */
 @font-face{font-family:"Pretendard Static";font-weight:900;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAXAAA0AAAAACcgAAAVuAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAAGigbIBxOBmAAPAqKcIkzATYCJANGCy4ABCAFgjQHIBv4BwCO0xU3GUiKfz48buv9Bc4xjAxOQTCqQGcXF53F87jrtfqLghZpkWV8zMfW/3+v6nvJfvZOaE6xkEfk/sx7M3cnUKwJdQ3A0i9wQYrvVOfCUkEWeEGlz6FWaIcmayL8MS8AAkAAAAAUGBAi+ktERik2YQCcPBLgYccBSUjK0IADAwD//wMAgJiwGwVqrUFrVRcdDCI5QWJ1dm0DJwlQZWTOBSWQgrosAQ+AkWyjh4AFWAVzDsBsOYk6jbvUmAXwdM96gGBTxl9tPg7AVWif+88EkHrkXZyTiWJXjJ0I+S2gDplhmZBk4MUlIwKqysr7DwwWcPL/i/8Xf+slFgDAD2ACpCtApQGIAmjOkxON8vxUNChQ/6fCSMY5qKSsu6MR52Jk9L6nHfP20S0y8PZj6eiHNzHgxgP+9nUy8No1ftQVzYCrWmNBn6+ka2QlnS9f92n3AMJAFTJsV6/ilbizNDCkTB4+ulYgm2sFT+V6gRZPq22H+bX0V+yE61llyBd4wFf0lkmkFA+BGHRm+UYUMi20u1xff00j9DamDERpAUgsNgw41gqLWtoQkum/8OAVG9hnpb2JAW1K9RBS2TXw2wqJpmxuaCfZR923rf5+eFN7QjhqtgtkjTYKeXfGBKGe64+lN4qHMN+ZF4USvkRayB0lMlGKvAZ8WDFnNYKp7boZWa9eg9527eHDulqn7Hf13qTww00VKW39b+PmvfVv1RE4fClc9P6kupuVqJrWh5+mZnrlK/Kbq7Xa+rrS5qnD7/zounTlv7aRJ4aKSQs3HF04fGJfLkKRhdemXJep5zFogL4yvsQ9NET0CkiSy4OT6zzjJnGTIso8FUkC75uQ5a4ILvQITJK2YsC40387LZj7tXXEvh7Zaf2GZmg4YYXJpnUj+k0/Yqhbh/zhtnjWoxkrfFY8a3124Li3IMQTHn9MSZeJ5zGok7EqTfRSRVWogioNELOrKoKiRlOhXfLox+WHAkbYJ3Iusctymwee7d7l6ohp415JBq0Bb2o5aVns71czi2127Z31qfuE09Le3d5URCX26X15D+dTdapjv4HHu+kuDJk58SUzYGWIc7laVRkRGVQlNyPCIVAVGaGq/JThkDcdvyDAT+Hm1m0EYLpa5uzuIorTpleXyoRsWf+i5OE57cdt+lU3Z87PurEbO+SkDO9XlC0TSmQzqsVpYpfZu01aVoeYFsuVuUqlIqfEPzSUAwCADeyK0MCaHB+/NLm/X0qOt4LQS27I5Qj4IQoEnT0Wk5fF4ufrWcU2O/fM/tR9wjmhXw9ZTGVMYu9eV8l+3qv6ZIf+g453bbs4ZPrE50y//6FUqcrCIpWV5cGRoRVqdVnohVU6jKkjma/UmSZseq+/6R73x/tWea9Jc3Az2c50FwDthkZNlYqv1jlgKJBXYGhQuIerRYehYJwESwmJndCzEFy50Ddg/C1g+Afi3htWwe4haoD+w67AIIB59TbR6mO8DQV21geHjCbzT6Zq4EZsnp05ReXAzIqDkUuDZNukzzggqTCM+MrRHADgYVv5OLx1x+IfJ/92shzFHQGgBwoAQAC9ef9MAMs/wvY77xgQbF9XxgEz2AUQ6wuIoZCSCGREB03kaEwWMtoexERETrKgiQsEthPiihqD0KrAEFSbh3LVCAALgyHFKnAgoOBAAqAWIAEDQA/FaBBGH0AE6FECJxFRCgYojdJQaz7IxEVZ2FhwFwmc7EK89jroqZMmDRp14WQllwoBpByU7qVWmVIiZVc6lb9mTXRydFKnC5+jU6tKJ7qIkzitqtRokadOg662v95JIDmlAKHCxdPQyhdeJ9WfF/ymk86atKfjRLvLbtPY0v1PchcAAAA=) format("woff2")}
 .dd .fn{font:900 clamp(56px,17vw,66px)/.95 "Pretendard Static",var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--fg);background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% var(--p,0%) no-repeat;-webkit-background-clip:text;background-clip:text;display:inline-block;padding-right:.04em}
+.dd .fn .hs{display:inline-block;margin-right:.04em}
 .dm{display:flex;justify-content:space-between;margin-top:6px;font:500 11px var(--sans);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.dm b{color:var(--fg);font-weight:600}
 .hd3{display:grid;grid-template-columns:30px 1fr 1fr;border-bottom:1px solid var(--fg);font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .hd3>span{padding:6px 12px;display:flex;gap:6px;align-items:center;min-width:0}.hd3>span+span{border-left:1px solid var(--line)}.hd3.sp>span+span+span{border-left:0}
@@ -431,6 +432,31 @@ label.av{cursor:pointer}
 .bxtwo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.bxth{position:relative;display:block!important;border:1px solid var(--fg);aspect-ratio:16/10;overflow:hidden;cursor:pointer;margin:0!important}.bxth .bxt{position:absolute;inset:0;display:grid;place-items:center}.bxth img{width:100%;height:100%;object-fit:cover;display:block}.bxth em{font:700 9px var(--sans);letter-spacing:.1em;color:var(--mut);font-style:normal}.bxth b{position:absolute;left:0;top:0;background:var(--fg);color:var(--bg);font:800 8px var(--sans);letter-spacing:.12em;padding:1px 5px}
 .bxnote{margin:6px 0 0;font:500 10.5px/1.5 var(--sans);color:var(--mut)}.bxdone{margin-top:8px}
 @media(max-width:759px){.bx-im{height:var(--mh,200px)}.bx-im img{object-position:var(--mfx,50%) var(--mfy,50%)}.bx-pi .bx-im:not(.sq){height:var(--mh,140px)}.bx-cols{column-count:1}.bx-sp2,.bx-cp{grid-template-columns:1fr}.bx-q2{font-size:18px}.bx-cmp .hd2,.bx-cmp .cr{grid-template-columns:78px 1fr 1fr}}
+
+/* ---------- popup list inside an ABOUT row: {{trigger}} text + a compact inverted block ---------- */
+:root{--hl2:rgba(0,0,0,.14)}@media(prefers-color-scheme:dark){:root{--hl2:rgba(255,255,255,.24)}}
+.md .lt{font-weight:800;padding:0 1px 1px;background:linear-gradient(var(--hl2),var(--hl2)) 0 0/0 100% no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1),color .15s}
+.md .lt:hover{background-size:100% 100%}
+.md .lt sup{font:600 9px var(--sans);letter-spacing:.04em;color:var(--mut);margin-left:2px}
+.rw.open .md .lt{background:var(--fg);color:var(--bg)}.rw.open .md .lt sup{color:inherit;opacity:.6}
+.lp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1)}
+.lp>div{overflow:hidden;min-height:0}
+.rw.open .lp{grid-template-rows:1fr}
+.lp .in{margin-top:9px;background:var(--fg);color:var(--bg);padding:7px 10px 8px;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .28s cubic-bezier(.2,.8,.2,1)}
+.rw.open .lp .in{opacity:1;transform:none;transition-delay:.05s}
+.lp .r{display:flex;align-items:baseline;gap:6px;line-height:1.7}
+.lp .a{flex:none;font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.55;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp .l{flex:1;min-width:10px;border-bottom:1px dotted currentColor;opacity:.3;transform:translateY(-3px)}
+.lp .c{flex:none;max-width:64%;text-align:right;font:600 11.5px/1.5 var(--sans);letter-spacing:-.03em}
+.lp .r:hover .a{opacity:1}.lp .r:hover .l{opacity:.7}
+.lp ::selection{background:var(--bg);color:var(--fg)}
+.lped{margin-top:8px;border:1px dashed var(--mut);padding:6px 8px 8px}
+.lped .k{margin-bottom:4px}
+.lped .lpr{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:baseline;padding:2px 0;border-bottom:1px solid var(--line)}
+.lped .lpr .a{font:600 10px var(--sans);letter-spacing:.1em;color:var(--mut)}
+.lped .lpr .c{font:600 12px var(--sans)}
+.lped .lpr [contenteditable]{outline:1px dashed var(--line);min-width:20px}
+.lped .addb{margin-top:6px}
 </style></head>
 <body>
 <div class="eb" id="eb"><span id="ebm">EDIT MODE</span><button id="pv">PREVIEW</button><button id="sv">SAVE</button><button id="ex">EXIT</button><button id="lo">LOGOUT</button></div>
@@ -448,7 +474,8 @@ const pad=n=>String(n).padStart(2,'0');
 
 /* ---- markdown: marked + ==highlight== (same syntax as e4e5), raw HTML is escaped ---- */
 const MD_OK=typeof marked!=='undefined';
-if(MD_OK){marked.use({breaks:true,gfm:true,renderer:{html(h){return esc(typeof h==='string'?h:(h&&h.text)||'')}},extensions:[{name:'hl',level:'inline',start(x){return x.indexOf('==')},tokenizer(x){const m=/^==(?:\{([1-6])\})?(?=[^\s=])([\s\S]*?[^\s=])==(?!=)/.exec(x);if(m)return{type:'hl',raw:m[0],s:m[1]||'1',text:m[2],tokens:this.lexer.inlineTokens(m[2])}},renderer(t){return`<mark class="h${t.s}">${this.parser.parseInline(t.tokens)}</mark>`}}]})}
+if(MD_OK){marked.use({breaks:true,gfm:true,renderer:{html(h){return esc(typeof h==='string'?h:(h&&h.text)||'')}},extensions:[{name:'hl',level:'inline',start(x){return x.indexOf('==')},tokenizer(x){const m=/^==(?:\{([1-6])\})?(?=[^\s=])([\s\S]*?[^\s=])==(?!=)/.exec(x);if(m)return{type:'hl',raw:m[0],s:m[1]||'1',text:m[2],tokens:this.lexer.inlineTokens(m[2])}},renderer(t){return`<mark class="h${t.s}">${this.parser.parseInline(t.tokens)}</mark>`}},
+ {name:'lt',level:'inline',start(x){return x.indexOf('{{')},tokenizer(x){const m=/^\{\{([^{}\n]+?)\}\}/.exec(x);if(m)return{type:'lt',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])}},renderer(t){return`<button type="button" class="lt" aria-expanded="false">${this.parser.parseInline(t.tokens)}<sup data-n></sup></button>`}}]})}
 const mdr=(s,inline)=>{s=String(s||'');let h=MD_OK?(inline?marked.parseInline(s):marked.parse(s)):esc(s).replace(/\n/g,'<br>');return h.replace(/<a /g,'<a target="_blank" rel="noopener" ')};
 
 /* ---- default content (used until the first SAVE) ---- */
@@ -688,10 +715,16 @@ function meFX(an){
  const aHide=!!(S.hide&&S.hide.about);
  const a=i=>an?` a" style="--i:${i}`:'"';
  const d=dday();
- const dblock=d?`<div class="dd"><span class="fn" style="--p:${d.pct||0}%" aria-label="${d.n} days">#${d.n}</span></div>${d.sub}`:'<div class="v" style="color:var(--mut)">—</div>';
+ const dblock=d?`<div class="dd"><span class="fn" style="--p:${d.pct||0}%" aria-label="${d.n} days"><span class="hs">#</span>${d.n}</span></div>${d.sub}`:'<div class="v" style="color:var(--mut)">—</div>';
  const dctl=`<div class="ddc"><input type="text" inputmode="numeric" placeholder="DD.MM.YYYY" data-dd="date" value="${esc(iso2dmy(S.dday.date))}"><button type="button" data-a="ddmode">${S.dday.mode==='until'?'UNTIL':'SINCE'}</button></div>`;
  const mv=(k,i,n)=>live()?`<br><span class="ctls ctl"><button type="button" class="xb" data-a="mv${k}" data-i="${i}" data-d="-1" aria-label="move up"${i===0?' disabled':''}>↑</button><button type="button" class="xb" data-a="mv${k}" data-i="${i}" data-d="1" aria-label="move down"${i===n-1?' disabled':''}>↓</button><button type="button" class="xb" data-a="rm${k}" data-i="${i}" aria-label="delete">×</button></span>`:'';
- const about=S.about.map((r,i)=>`<div class="rw"><span class="n">${i+1}.${mv('about',i,S.about.length)}</span><div class="c"><span class="k"${live()?' contenteditable="true"':''} data-p="about.${i}.k">${esc(r.k)}</span>${MDF(`about.${i}.v`,'v',true)}</div></div>`).join('');
+ const fixLt=(h,r)=>{const L=(r.list||[]).filter(x=>x&&(x.a||x.c));return L.length?h.replace('<sup data-n></sup>',`<sup>${L.length}</sup>`):h.replace(/<button type="button" class="lt"[^>]*>([\s\S]*?)<sup data-n><\/sup><\/button>/g,'$1')};
+ const aboutV=(r,i)=>live()?MDF(`about.${i}.v`,'v',true):`<div class="v md">${fixLt(mdr(r.v,true),r)}</div>`;
+ const LP=(r,i)=>{
+  if(!live()){const L=(r.list||[]).filter(x=>x&&(x.a||x.c));return L.length?`<div class="lp"><div><div class="in">${L.map(x=>`<div class="r"><span class="a">${esc(x.a)}</span><span class="l"></span><span class="c">${esc(x.c)}</span></div>`).join('')}</div></div></div>`:''}
+  const L=r.list||[];if(!L.length)return `<button type="button" class="addb ctl" data-a="addlist" data-i="${i}">+ POPUP LIST</button>`;
+  return `<div class="lped"><span class="k">POPUP LIST · write {{text}} in the line above to make the button</span>${L.map((x,j)=>`<div class="lpr">${T(`about.${i}.list.${j}.a`,'a','span','AUTHOR')}${T(`about.${i}.list.${j}.c`,'c','span','characters')}<span class="ctls ctl"><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="-1"${j===0?' disabled':''}>↑</button><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="1"${j===L.length-1?' disabled':''}>↓</button><button type="button" class="xb" data-a="rmlist" data-i="${i}" data-j="${j}">×</button></span></div>`).join('')}<button type="button" class="addb" data-a="addlist" data-i="${i}">+ ADD ROW</button></div>`};
+ const about=S.about.map((r,i)=>`<div class="rw"><span class="n">${i+1}.${mv('about',i,S.about.length)}</span><div class="c"><span class="k"${live()?' contenteditable="true"':''} data-p="about.${i}.k">${esc(r.k)}</span>${aboutV(r,i)}${LP(r,i)}</div></div>`).join('');
  FXR={
   fx_dday:(no,i,tl)=>`<div class="blk fx${a(i+1)}">${tl}<div class="bd"><span>${T('dday.label','','span','KGA')} #${esc(iso2dmy(S.dday.date))}</span></div><div class="rws"><div class="rw"><span class="n">1.</span><div class="c">${dblock}${dctl}</div></div></div></div>`,
   fx_about:(no,i,tl)=>aHide?`<button class="addb" data-a="showabout" style="margin:0 0 14px">+ RESTORE ABOUT BLOCK</button>`:`<div class="blk fx${a(i+1)}">${tl}<div class="bd">${bandTxt('bands.about','ABOUT')}</div><div class="rws">${about}</div><button class="addb" data-a="addabout">+ ADD ROW</button></div>`
@@ -845,6 +878,9 @@ app.addEventListener('click',e=>{
   if(a==='addabout')S.about.push({k:'KEY',v:'value'});
   else if(a==='rmabout')S.about.splice(i,1);
   else if(a==='mvabout'||a==='mvspec'||a==='mvguide'){const arr=a==='mvabout'?S.about:a==='mvspec'?B.spec:B.guide,j=i+(+b.dataset.d);if(j>=0&&j<arr.length)[arr[i],arr[j]]=[arr[j],arr[i]]}
+  else if(a==='addlist'){const r=S.about[i];(r.list=r.list||[]).push({a:'',c:''})}
+  else if(a==='rmlist'){const r=S.about[i];r.list.splice(+b.dataset.j,1);if(!r.list.length)delete r.list}
+  else if(a==='mvlist'){const L=S.about[i].list,j=+b.dataset.j,t=j+(+b.dataset.d);if(t>=0&&t<L.length)[L[j],L[t]]=[L[t],L[j]]}
   else if(a==='addspec')B.spec.push({k:'KEY',v:['','']});
   else if(a==='rmspec')B.spec.splice(i,1);
   else if(a==='addguide')B.guide.push({t:'Title',b:'Text'});
@@ -865,6 +901,17 @@ app.addEventListener('click',e=>{
  if(live())return;
  const rv=e.target.closest('[data-pin]');if(rv&&!e.target.closest('a'))rv.classList.toggle('pin');
 });
+/* ---- popup list in ABOUT rows: hover opens only from the trigger (or the block), click pins ---- */
+{const st=new WeakMap(),canH=matchMedia('(hover:hover)').matches;
+ const S_=rw=>{let s=st.get(rw);if(!s)st.set(rw,s={pin:false});return s};
+ const set=(rw,o)=>{rw.classList.toggle('open',o);const b=rw.querySelector('.lt');b&&b.setAttribute('aria-expanded',o)};
+ const zone=el=>el&&el.closest&&el.closest('.lt,.lp');
+ app.addEventListener('click',e=>{const b=e.target.closest('.lt');
+  if(!b){document.querySelectorAll('.rw.open').forEach(r=>{if(S_(r).pin&&!r.contains(e.target)){S_(r).pin=false;set(r,false)}});return}
+  const rw=b.closest('.rw'),s=S_(rw);clearTimeout(s.ti);clearTimeout(s.to);s.pin=!s.pin;set(rw,s.pin)});
+ if(canH){
+  app.addEventListener('mouseover',e=>{const z=zone(e.target);if(!z)return;const rw=z.closest('.rw'),s=S_(rw);clearTimeout(s.to);if(!rw.classList.contains('open')){clearTimeout(s.ti);s.ti=setTimeout(()=>set(rw,true),140)}});
+  app.addEventListener('mouseout',e=>{const z=zone(e.target);if(!z)return;const rw=z.closest('.rw'),n=zone(e.relatedTarget);if(n&&n.closest('.rw')===rw)return;const s=S_(rw);clearTimeout(s.ti);if(!s.pin)s.to=setTimeout(()=>set(rw,false),160)})}}
 app.addEventListener('input',e=>{
  const t=e.target,p=t.dataset&&t.dataset.p;if(!p||!t.isContentEditable)return;
  setp(S,p,t.dataset.md?t.innerText.replace(/\u00a0/g,' ').replace(/\n$/,''):t.textContent);

@@ -459,7 +459,7 @@ label.av{cursor:pointer}
 .lped .addb{margin-top:6px}
 
 /* NEXT line as a button + anniversary editor */
-.dm .nx{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-align:left;padding:0 2px;background:linear-gradient(var(--hl2),var(--hl2)) 0 0/0 100% no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1),color .15s}
+.dm .nx{display:inline-block;gap:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-align:left;padding:0 2px;background:linear-gradient(var(--hl2),var(--hl2)) 0 0/0 100% no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1),color .15s}
 .dm .nx:hover{background-size:100% 100%}
 .rw.open .dm .nx{background:var(--fg);color:var(--bg)}.rw.open .dm .nx b{color:var(--bg)}
 .ap .in{margin-top:7px}
@@ -608,7 +608,7 @@ function dday(){
   if(diff<0)return{n:-diff,sub:''};
   {const A=annList(t,now);if(A.up.length){
    const nx=A.up[0],pk=A.prevK,pct=nx.k>pk?Math.max(0,Math.min(100,Math.round((diff-pk)/(nx.k-pk)*100))):100;
-   const lab=`${T('dday.next','','span','NEXT')} <b>${esc(nx.lab)}</b>`;
+   const lab=`${live()?T('dday.next','','span','NEXT'):`<span>${esc((S.dday.next||'NEXT').replace(/\s*[:：]\s*$/,''))}</span>`} <b>${esc(nx.lab)}</b>`;
    const left=nx.left===0?'<span><b>TODAY</b></span>':`<span><b>${unit(nx.left)}</b> left</span>`;
    const pop=live()?'':`<div class="lp ap"><div><div class="in">${A.up.slice(0,3).map(x=>`<div class="r"><span class="a">${esc(x.lab)}</span><span class="l"></span><span class="c">${x.date} · ${x.left===0?'TODAY':'D-'+x.left}</span></div>`).join('')}</div></div></div>`;
    return{n:diff,pct,sub:`<div class="dm">${live()?`<span>${lab}</span>`:`<button type="button" class="nx" aria-expanded="false">${lab}</button>`}${left}</div>${pop}`}}}

@@ -257,7 +257,7 @@ label.av{cursor:pointer}
  /* folded: only the NEXT variation shows; ALL opens the list */
  .vl:not(.open) .vw{display:none}.vl:not(.open) .vw:has(.nxt){display:block}
  .edit:not(.prev) .vl .vw{display:block}
- .vl:not(.open) .vr.nxt .nl{display:inline-block;margin-right:8px;font:600 9px var(--sans);letter-spacing:.14em;color:var(--mut);vertical-align:1px}
+ .vl:not(.open) .vr.nxt .nl{display:inline-block;margin-right:3px;font:600 9px var(--sans);letter-spacing:.14em;color:var(--mut);vertical-align:1px}
  /* mobile keeps the label and the square inside the column */
  .vh{display:none}.edit:not(.prev) .vh{display:block}
  /* one line per notation on mobile (no break after move 3) */
@@ -777,7 +777,7 @@ function meFX(an){
   return `<div class="lped"><span class="k">POPUP LIST · write {{text}} or {{text|13}} (own number) in the line above</span>${L.map((x,j)=>`<div class="lpr">${T(`about.${i}.list.${j}.a`,'a','span','AUTHOR')}${T(`about.${i}.list.${j}.c`,'c','span','characters')}<span class="ctls ctl"><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="-1"${j===0?' disabled':''}>↑</button><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="1"${j===L.length-1?' disabled':''}>↓</button><button type="button" class="xb" data-a="rmlist" data-i="${i}" data-j="${j}">×</button></span></div>`).join('')}<button type="button" class="addb" data-a="addlist" data-i="${i}">+ ADD ROW</button></div>`};
  const about=S.about.map((r,i)=>`<div class="rw"><span class="n">${i+1}.${mv('about',i,S.about.length)}</span><div class="c"><span class="k"${live()?' contenteditable="true"':''} data-p="about.${i}.k">${esc(r.k)}</span>${aboutV(r,i)}${LP(r,i)}</div></div>`).join('');
  FXR={
-  fx_dday:(no,i,tl)=>`<div class="blk fx${a(i+1)}">${tl}<div class="bd"><span>${T('dday.label','','span','KGA')} #${esc(iso2dmy(S.dday.date))}</span></div><div class="rws"><div class="rw"><span class="n">1.</span><div class="c">${dblock}${dctl}${actl}</div></div></div></div>`,
+  fx_dday:(no,i,tl)=>`<div class="blk fx${a(i+1)}">${tl}<div class="bd"><span>${live()?T('dday.label','','span','KGA')+' ':''}${esc(iso2dmy(S.dday.date))}</span></div><div class="rws"><div class="rw"><span class="n">1.</span><div class="c">${dblock}${dctl}${actl}</div></div></div></div>`,
   fx_about:(no,i,tl)=>aHide?`<button class="addb" data-a="showabout" style="margin:0 0 14px">+ RESTORE ABOUT BLOCK</button>`:`<div class="blk fx${a(i+1)}">${tl}<div class="bd">${bandTxt('bands.about','ABOUT')}</div><div class="rws">${about}</div><button class="addb" data-a="addabout">+ ADD ROW</button></div>`
  };
  }

@@ -765,7 +765,7 @@ function meFX(an){
  const a=i=>an?` a" style="--i:${i}`:'"';
  const d=dday();
  const dblock=d?`<div class="dd"><span class="fn" style="--p:${d.pct||0}%" aria-label="${d.n} days"><span class="hs">#</span>${d.n}</span></div>${d.sub}`:'<div class="v" style="color:var(--mut)">—</div>';
- const dctl=`<div class="ddc"><input type="text" inputmode="numeric" placeholder="DD.MM.YYYY" data-dd="date" value="${esc(iso2dmy(S.dday.date))}"><button type="button" data-a="ddmode">${S.dday.mode==='until'?'UNTIL':'SINCE'}</button></div>`
+ const dctl=`<div class="ddc"><input type="text" inputmode="numeric" placeholder="DD.MM.YYYY" data-dd="date" value="${esc(iso2dmy(S.dday.date))}"><button type="button" data-a="ddmode">${S.dday.mode==='until'?'UNTIL':'SINCE'}</button><button type="button" data-a="ddhide">DATE ${S.dday.hideDate?'OFF':'ON'}</button></div>`
  const AN=S.dday.ann||[];
  const actl=`<div class="ddc anc"><span class="k">ANNIVERSARIES · date (DD.MM.YYYY) or day count (e.g. 500) · the soonest one becomes NEXT</span>${AN.map((x,i)=>`<div class="anr"><input type="text" data-an="t" data-i="${i}" placeholder="LABEL (optional)" value="${esc(x.t||'')}"><input type="text" data-an="d" data-i="${i}" placeholder="DD.MM.YYYY or 500" value="${esc(x.d?iso2dmy(x.d):(x.n?String(x.n):''))}"><button type="button" class="xb" data-a="rmann" data-i="${i}" aria-label="delete">×</button></div>`).join('')}<button type="button" class="addb" data-a="addann">+ ADD ANNIVERSARY</button></div>`;
  const mv=(k,i,n)=>live()?`<br><span class="ctls ctl"><button type="button" class="xb" data-a="mv${k}" data-i="${i}" data-d="-1" aria-label="move up"${i===0?' disabled':''}>↑</button><button type="button" class="xb" data-a="mv${k}" data-i="${i}" data-d="1" aria-label="move down"${i===n-1?' disabled':''}>↓</button><button type="button" class="xb" data-a="rm${k}" data-i="${i}" aria-label="delete">×</button></span>`:'';
@@ -777,7 +777,7 @@ function meFX(an){
   return `<div class="lped"><span class="k">POPUP LIST · write {{text}} or {{text|13}} (own number) in the line above</span>${L.map((x,j)=>`<div class="lpr">${T(`about.${i}.list.${j}.a`,'a','span','AUTHOR')}${T(`about.${i}.list.${j}.c`,'c','span','characters')}<span class="ctls ctl"><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="-1"${j===0?' disabled':''}>↑</button><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="1"${j===L.length-1?' disabled':''}>↓</button><button type="button" class="xb" data-a="rmlist" data-i="${i}" data-j="${j}">×</button></span></div>`).join('')}<button type="button" class="addb" data-a="addlist" data-i="${i}">+ ADD ROW</button></div>`};
  const about=S.about.map((r,i)=>`<div class="rw"><span class="n">${i+1}.${mv('about',i,S.about.length)}</span><div class="c"><span class="k"${live()?' contenteditable="true"':''} data-p="about.${i}.k">${esc(r.k)}</span>${aboutV(r,i)}${LP(r,i)}</div></div>`).join('');
  FXR={
-  fx_dday:(no,i,tl)=>`<div class="blk fx${a(i+1)}">${tl}<div class="bd"><span>${live()?T('dday.label','','span','KGA')+' ':''}${esc(iso2dmy(S.dday.date))}</span></div><div class="rws"><div class="rw"><span class="n">1.</span><div class="c">${dblock}${dctl}${actl}</div></div></div></div>`,
+  fx_dday:(no,i,tl)=>`<div class="blk fx${a(i+1)}">${tl}<div class="bd"><span>${live()?T('dday.label','','span','')+' ':esc((S.dday.label||'').trim())+((S.dday.label||'').trim()&&!S.dday.hideDate?' ':'')}${S.dday.hideDate&&!live()?'':esc(iso2dmy(S.dday.date).replace(/\./g,''))}</span></div><div class="rws"><div class="rw"><span class="n">1.</span><div class="c">${dblock}${dctl}${actl}</div></div></div></div>`,
   fx_about:(no,i,tl)=>aHide?`<button class="addb" data-a="showabout" style="margin:0 0 14px">+ RESTORE ABOUT BLOCK</button>`:`<div class="blk fx${a(i+1)}">${tl}<div class="bd">${bandTxt('bands.about','ABOUT')}</div><div class="rws">${about}</div><button class="addb" data-a="addabout">+ ADD ROW</button></div>`
  };
  }
@@ -947,6 +947,7 @@ app.addEventListener('click',e=>{
   else if(a==='avnat')S.avNat=b.dataset.m==='1';
   else if(a==='diag'){const k=DKEYS.indexOf(B.pair.diag);B.pair.diag=DKEYS[(k+1)%DKEYS.length]}
   else if(a==='ddmode')S.dday.mode=S.dday.mode==='until'?'since':'until';
+  else if(a==='ddhide')S.dday.hideDate=!S.dday.hideDate;
   else if(a==='auAdd'){const v=AU_NEW(S.au[0]);let k=S.au.length+1;while(S.au.some(x=>x.slug==='v'+k))k++;v.slug='v'+k;S.au.push(v);location.hash='#/'+v.slug;return}
   else if(a==='auRm'){const v=S.au[i];if(!confirm(`Delete the variation "${(v.pair&&v.pair.title)||v.slug}"? (gone for good after SAVE)`))return;S.au.splice(i,1);if(cur===i){goAU(-1);return}if(cur>i)cur--}
   else if(a==='auMv'){const j=i+(+b.dataset.d);if(j>=0&&j<S.au.length){[S.au[i],S.au[j]]=[S.au[j],S.au[i]];if(cur===i)cur=j;else if(cur===j)cur=i}}

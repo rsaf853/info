@@ -716,9 +716,9 @@ function blockBody(pg,i,b){const P=`${BP(pg)}.${i}.d.`,d=b.d||{},L=live(),v=b.v|
  case 'quote':return`<blockquote class="bx-q bx-q${(v>=0&&v<6?v:0)+1}"><span class="qt">${T(P+'q','','span','Quotation')}</span><small>— ${T(P+'by','','span','Name')}</small></blockquote>`;
  case 'links':{const rows=d.rows||[];
   const lab=(r,k)=>`${T(P+`rows.${k}.t`,'','span','Label')} <span class="bxu">${T(P+`rows.${k}.u`,'','span','https://')}</span>`;
-  const href=r=>/^https?:\/\//i.test(r.u||'')?esc(r.u):'#';
+  const href=r=>/^(https?:\/\/|mailto:|tel:)/i.test(r.u||'')?esc(r.u):'#';
   const host=r=>{try{return new URL(r.u).hostname.replace(/^www\./,'')}catch(e){return ''}};
-  const A=(r,inner)=>`<a href="${href(r)}" target="_blank" rel="noopener">${inner}</a>`;
+  const A=(r,inner)=>{const out=/^(mailto:|tel:)/i.test(r.u||'');return`<a href="${href(r)}"${out?'':' target="_blank" rel="noopener"'}>${inner}</a>`};
   if(L)return(v===1?`<div class="bx-lkb">${rows.map((r,k)=>`<span class="bxlk">${lab(r,k)}${rowCtl(rows,k)}</span>`).join('')}</div>`:`<div class="bx-lk">${rows.map((r,k)=>`<div class="bxlk">${lab(r,k)}${rowCtl(rows,k)}</div>`).join('')}</div>`)+addRow('ADD LINK')+`<p class="bxhint">PREVIEW 로 디자인 확인</p>`;
   const n2=k=>String(k+1).padStart(2,'0');
   if(v===1)return`<div class="bx-lkb">${rows.map(r=>A(r,esc(r.t)+' →')).join('')}</div>`;

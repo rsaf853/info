@@ -467,6 +467,21 @@ label.av{cursor:pointer}
 .ddc.anc .k{font:600 9px var(--sans);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
 .anr{display:flex;gap:6px;align-items:center}
 .anr input[data-an=t]{width:150px}.anr input[data-an=d]{width:130px}
+
+/* links: compact base + more designs */
+.bb-links{padding:10px 14px 12px}
+.bx-lk a{padding:8px 0;font:800 15px var(--sans)}.bx-lk .bxlk{padding:6px 0;font:800 14px var(--sans)}
+.bx-lkb a,.bx-lkb .bxlk{padding:4px 10px;font-size:10.5px}
+.bx-lc a{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 0;border-top:1px dotted var(--line);font:700 12.5px/1.4 var(--sans)}.bx-lc a:first-child{border-top:0}.bx-lc span{color:var(--mut);font-weight:500}.bx-lc a:hover{background:var(--fg);color:var(--bg);padding-left:6px;padding-right:6px}.bx-lc a:hover span{color:inherit}
+.bx-li{font:700 13px/1.9 var(--sans);letter-spacing:-.03em}.bx-li a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.bx-li a:hover{background:var(--fg);color:var(--bg);text-decoration:none;padding:0 3px}.bx-li i{font-style:normal;color:var(--mut);margin:0 9px}
+.bx-ix a{display:grid;grid-template-columns:24px 1fr auto;align-items:baseline;gap:6px;padding:6px 0;border-top:1px solid var(--line)}.bx-ix a:first-child{border-top:0}.bx-ix em{font:600 10px var(--sans);color:var(--mut);font-style:normal;letter-spacing:.06em}.bx-ix b{font:800 14px var(--sans);letter-spacing:-.04em}.bx-ix span{font:500 10.5px var(--sans);color:var(--mut)}.bx-ix a:hover b{text-decoration:underline;text-underline-offset:3px}
+.bx-lt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bx-lt a{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:62px;padding:8px 10px;border:1px solid var(--fg)}.bx-lt em{font:600 9px var(--sans);letter-spacing:.1em;color:var(--mut);font-style:normal}.bx-lt b{font:800 13.5px/1.25 var(--sans);letter-spacing:-.04em}.bx-lt span{display:flex;justify-content:space-between;font:500 10px var(--sans);color:var(--mut)}.bx-lt u{text-decoration:none}.bx-lt a:hover{background:var(--fg);color:var(--bg)}.bx-lt a:hover em,.bx-lt a:hover span{color:inherit;opacity:.7}
+.bx-lg{display:flex;flex-wrap:wrap;gap:4px}.bx-lg a{background:var(--fg);color:var(--bg);padding:2px 9px;font:700 11px/1.6 var(--sans);letter-spacing:-.01em;border:1px solid var(--fg)}.bx-lg a:hover{background:var(--bg);color:var(--fg)}
+.bx-lbig a{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font:900 22px/1.2 var(--sans);letter-spacing:-.065em;transition:padding .3s cubic-bezier(.3,.8,.2,1)}.bx-lbig span{font-weight:500;font-size:16px;color:var(--mut)}.bx-lbig a:hover{padding-left:10px}.bx-lbig a:hover span{color:var(--fg)}
+/* block box / head on-off */
+.blk.blkx.nbx{border:0}.blk.blkx.nbx>.bb{padding-left:0;padding-right:0}.blk.blkx.nbx>.bd{margin-bottom:6px}
+.edit:not(.prev) .blk.blkx.nbx{outline:1px dashed var(--line);outline-offset:4px}
+.bxtb .hdb.tg.on{background:var(--bg);color:var(--fg)}
 </style></head>
 <body>
 <div class="eb" id="eb"><span id="ebm">EDIT MODE</span><button id="pv">PREVIEW</button><button id="sv">SAVE</button><button id="ex">EXIT</button><button id="lo">LOGOUT</button></div>
@@ -620,7 +635,7 @@ const BT={
  quote:{n:'QUOTE',d:'pull quote',v:['BAR','CENTRED','FRAME','INVERT','MARK','RULES'],band:'QUOTE',mk:()=>({q:'A quotation goes here.',by:'Someone'})},
  image:{n:'IMAGE',d:'full width, any height, light and dark picture',v:['FULL WIDTH','FRAMED','WITH CAPTION'],band:'IMAGE',mk:()=>({src:'',srcD:'',h:260,mh:200,fx:50,fy:50,mfx:50,mfy:50,cap:'',sub:''})},
  pair:{n:'IMAGE PAIR',d:'two pictures',v:['SQUARE','WIDE'],band:'PICTURES',mk:()=>({a:{src:'',srcD:'',cap:''},b:{src:'',srcD:'',cap:''}})},
- links:{n:'LINKS',d:'where to go',v:['ROWS','BUTTONS'],band:'LINKS',mk:()=>({rows:[{t:'Label',u:'https://'}]})},
+ links:{n:'LINKS',d:'where to go',v:['ROWS','BUTTONS','COMPACT','INLINE','INDEX','TILES','TAGS','BIG'],band:'LINKS',mk:()=>({rows:[{t:'Label',u:'https://'}]})},
  voices:{n:'COMMENTS',d:'what others say about each of the two',v:['RAIL','NAME TAG','KEY · VALUE','BYLINE','SMALL PHOTO','CHAT · NAMES','CHAT · PHOTOS','CHAT · LEGEND'],band:'COMMENTS',mk:()=>({a:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]},b:{photo:'',rows:[{w:'Name',n:'',s:'What they said.'}]}})},
  dlg:{n:'DIALOGUE',d:'the two characters talking to each other',v:['MESSENGER','CHAT LOG','SCRIPT','FLOATING'],band:'DIALOGUE',mk:()=>({a:{name:'',photo:''},b:{name:'',photo:''},rows:[{a:0,s:'You came back early.'},{a:1,s:'The roads were empty.'}]})},
  chars:{n:'CHARACTERS',d:'compare table of the two characters',v:['COMPARE TABLE'],band:'CHARACTERS',mk:()=>({})},
@@ -702,7 +717,18 @@ function blockBody(pg,i,b){const P=`${BP(pg)}.${i}.d.`,d=b.d||{},L=live(),v=b.v|
  case 'links':{const rows=d.rows||[];
   const lab=(r,k)=>`${T(P+`rows.${k}.t`,'','span','Label')} <span class="bxu">${T(P+`rows.${k}.u`,'','span','https://')}</span>`;
   const href=r=>/^https?:\/\//i.test(r.u||'')?esc(r.u):'#';
-  return(v===1?`<div class="bx-lkb">${rows.map((r,k)=>L?`<span class="bxlk">${lab(r,k)}${rowCtl(rows,k)}</span>`:`<a href="${href(r)}" target="_blank" rel="noopener">${esc(r.t)} →</a>`).join('')}</div>`:`<div class="bx-lk">${rows.map((r,k)=>L?`<div class="bxlk">${lab(r,k)}${rowCtl(rows,k)}</div>`:`<a href="${href(r)}" target="_blank" rel="noopener"><b>${esc(r.t)}</b><span>↗</span></a>`).join('')}</div>`)+addRow('ADD LINK')}
+  const host=r=>{try{return new URL(r.u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+  const A=(r,inner)=>`<a href="${href(r)}" target="_blank" rel="noopener">${inner}</a>`;
+  if(L)return(v===1?`<div class="bx-lkb">${rows.map((r,k)=>`<span class="bxlk">${lab(r,k)}${rowCtl(rows,k)}</span>`).join('')}</div>`:`<div class="bx-lk">${rows.map((r,k)=>`<div class="bxlk">${lab(r,k)}${rowCtl(rows,k)}</div>`).join('')}</div>`)+addRow('ADD LINK')+`<p class="bxhint">PREVIEW 로 디자인 확인</p>`;
+  const n2=k=>String(k+1).padStart(2,'0');
+  if(v===1)return`<div class="bx-lkb">${rows.map(r=>A(r,esc(r.t)+' →')).join('')}</div>`;
+  if(v===2)return`<div class="bx-lc">${rows.map(r=>A(r,`<b>${esc(r.t)}</b><span>↗</span>`)).join('')}</div>`;
+  if(v===3)return`<div class="bx-li">${rows.map(r=>A(r,esc(r.t))).join('<i>/</i>')}</div>`;
+  if(v===4)return`<div class="bx-ix">${rows.map((r,k)=>A(r,`<em>${n2(k)}</em><b>${esc(r.t)}</b><span>${esc(host(r))}</span>`)).join('')}</div>`;
+  if(v===5)return`<div class="bx-lt">${rows.map((r,k)=>A(r,`<em>${n2(k)}</em><b>${esc(r.t)}</b><span>${esc(host(r))}<u>↗</u></span>`)).join('')}</div>`;
+  if(v===6)return`<div class="bx-lg">${rows.map(r=>A(r,esc(r.t))).join('')}</div>`;
+  if(v===7)return`<div class="bx-lbig">${rows.map(r=>A(r,`<b>${esc(r.t)}</b><span>→</span>`)).join('')}</div>`;
+  return`<div class="bx-lk">${rows.map(r=>A(r,`<b>${esc(r.t)}</b><span>↗</span>`)).join('')}</div>`}
  case 'image':{const h=d.h||260,mh=d.mh||h,box=`<div class="bx-im ${v===0?'full':v===1?'fr':''}" style="--h:${h}px;--mh:${mh}px;--fx:${d.fx??50}%;--fy:${d.fy??50}%;--mfx:${d.mfx??d.fx??50}%;--mfy:${d.mfy??d.fy??50}%">${imgPair(d.src,d.srcD)||'<span class="bx-no">NO IMAGE · open ⚙ to add one</span>'}</div>`;
   const cap=(L||d.cap||d.sub)?`<div class="bx-cap"><div class="t">${T(P+'cap','','span','Caption')}</div><div class="s">${T(P+'sub','','span','Second line')}</div></div>`:'';
   return v===2?`<div class="bx-sp2">${box}${cap}</div>`:box+(v===1?cap:'')}
@@ -720,7 +746,7 @@ function blockSettings(pg,i,b){const d=b.d,tab=BUI.tab,m=tab==='m',fx=m?(d.mfx??
  <button type="button" class="xb bxdone" data-bk="gear" ${bAttr(pg,i)}>DONE</button></div>`}
 function pairSettings(pg,i,b){const d=b.d;const one=k=>{const x=d[k]||{};return`<div><label>PICTURE ${k.toUpperCase()}</label><div class="bxtwo"><label class="bxth"><span class="bxt">${x.src?`<img src="${esc(x.src)}" alt="">`:'<em>EMPTY</em>'}</span><b>LIGHT</b><input type="file" accept="image/*" hidden data-up="${BP(pg)}.${i}.d.${k}.src"></label><label class="bxth"><span class="bxt">${x.srcD?`<img src="${esc(x.srcD)}" alt="">`:(x.src?`<img src="${esc(x.src)}" alt="" style="opacity:.45">`:'<em>EMPTY</em>')}</span><b>DARK</b><input type="file" accept="image/*" hidden data-up="${BP(pg)}.${i}.d.${k}.srcD"></label></div></div>`};
  return`<div class="bxpop"><h5>PICTURES</h5>${one('a')}${one('b')}<p class="bxnote">Click a picture to upload. With no dark picture the light one is used in dark mode.</p><button type="button" class="xb bxdone" data-bk="gear" ${bAttr(pg,i)}>DONE</button></div>`}
-function blockTools(pg,i,b,n){const R=BT[b.t];return`<div class="bxtb ctl"><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="-1"')} title="Move up" ${i===0?'disabled':''}>↑</button><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="1"')} title="Move down" ${i===n-1?'disabled':''}>↓</button><i class="sp"></i>${R.v.length>1?`<button type="button" class="dsg" data-bk="ds" ${bAttr(pg,i)} title="Change design">DESIGN · ${R.v[b.v||0]}</button>`:`<span class="dsg">${R.v[0]}</span>`}${b.t==='image'||b.t==='pair'?`<button type="button" data-bk="gear" ${bAttr(pg,i)} title="Image settings">⚙</button>`:''}<i class="sp"></i><button type="button" class="hdb${b.off?' on':''}" data-bk="hide" ${bAttr(pg,i)} title="${b.off?'Show this block':'Hide this block'}">${b.off?'SHOW':'HIDE'}</button><button type="button" data-bk="dup" ${bAttr(pg,i)} title="Duplicate">⧉</button><button type="button" data-bk="del" ${bAttr(pg,i)} title="Delete">✕</button></div>`}
+function blockTools(pg,i,b,n){const R=BT[b.t];return`<div class="bxtb ctl"><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="-1"')} title="Move up" ${i===0?'disabled':''}>↑</button><button type="button" data-bk="mv" ${bAttr(pg,i,' data-d="1"')} title="Move down" ${i===n-1?'disabled':''}>↓</button><i class="sp"></i>${R.v.length>1?`<button type="button" class="dsg" data-bk="ds" ${bAttr(pg,i)} title="Change design">DESIGN · ${R.v[b.v||0]}</button>`:`<span class="dsg">${R.v[0]}</span>`}${b.t==='image'||b.t==='pair'?`<button type="button" data-bk="gear" ${bAttr(pg,i)} title="Image settings">⚙</button>`:''}${R.band!==null?`<i class="sp"></i><button type="button" class="hdb tg${b.nbx?'':' on'}" data-bk="nbx" ${bAttr(pg,i)} title="Border box on/off">BOX</button><button type="button" class="hdb tg${b.nhd?'':' on'}" data-bk="nhd" ${bAttr(pg,i)} title="Black head bar on/off">HEAD</button>`:''}<i class="sp"></i><button type="button" class="hdb${b.off?' on':''}" data-bk="hide" ${bAttr(pg,i)} title="${b.off?'Show this block':'Hide this block'}">${b.off?'SHOW':'HIDE'}</button><button type="button" data-bk="dup" ${bAttr(pg,i)} title="Duplicate">⧉</button><button type="button" data-bk="del" ${bAttr(pg,i)} title="Delete">✕</button></div>`}
 function blocksHtml(pg,start,an){const arr=BA(pg)||[];let n=start,h='';
  const add=i=>live()?`<div class="bxadd ctl"><button type="button" data-bk="add" ${bAttr(pg,i)}>+ ADD BLOCK</button></div>${BUI.pal===pg+':'+i?`<div class="bxpal ctl"><div class="gr">${Object.entries(BT).filter(([k,R])=>!R.fx).map(([k,R])=>`<button type="button" data-bk="new" data-t="${k}" ${bAttr(pg,i)}><b>${R.n}</b><small>${R.d}</small></button>`).join('')}</div></div>`:''}`:'';
  h+=add(0);
@@ -731,7 +757,7 @@ function blocksHtml(pg,start,an){const arr=BA(pg)||[];let n=start,h='';
   const body=blockBody(pg,i,b),tools=blockTools(pg,i,b,arr.length),off=b.off?' boff':'';
   if(R.band===null)h+=`<div class="bxd blkx${off}">${tools}${body}</div>`;
   else{const gear=BUI.gear===pg+':'+i&&(b.t==='image'||b.t==='pair')?(b.t==='image'?blockSettings(pg,i,b):pairSettings(pg,i,b)):'';
-   const nb=noBand(b);h+=`<div class="blk blkx${nb?' nob':''}${frameless(b)?' frl':''}${off}">${nb?'':`<div class="bd"><span>${T(`${BP(pg)}.${i}.band`,'','span',R.band)}</span></div>`}${tools}<div class="bb bb-${b.t} v${b.v||0}">${body}</div>${gear}</div>`}
+   const nb=noBand(b)||b.nhd;h+=`<div class="blk blkx${nb?' nob':''}${b.nbx?' nbx':''}${frameless(b)?' frl':''}${off}">${nb?'':`<div class="bd"><span>${T(`${BP(pg)}.${i}.band`,'','span',R.band)}</span></div>`}${tools}<div class="bb bb-${b.t} v${b.v||0}">${body}</div>${gear}</div>`}
   h+=add(i+1)});
  return h}
 function meFX(an){
@@ -1048,6 +1074,8 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b||!l
  if(k==='fx'){const r=b.getBoundingClientRect(),x=Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))),y=Math.round(Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100)));if(BUI.tab==='m'){blk.d.mfx=x;blk.d.mfy=y}else{blk.d.fx=x;blk.d.fy=y}paint();return}
  const RS=b.dataset.s?(blk.d[b.dataset.s]=blk.d[b.dataset.s]||{rows:[]}):blk.d;
  if(k==='hide'){blk.off=!blk.off;paint();return}
+ if(k==='nbx'){blk.nbx=!blk.nbx;paint();return}
+ if(k==='nhd'){blk.nhd=!blk.nhd;paint();return}
  if(k==='dsw'){const r=blk.d.rows[+b.dataset.r];r.a=r.a?0:1;paint();return}
  if(k==='dnp'){(blk.d[b.dataset.s]||{}).photo='';paint();return}
  if(k==='vhead'){blk.d.nohead=!blk.d.nohead;paint();return}

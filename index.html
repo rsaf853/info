@@ -13,7 +13,7 @@
 @media(prefers-color-scheme:light){:root{color-scheme:light}}
 *{box-sizing:border-box;border-radius:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:400 12.5px/1.6 var(--sans);letter-spacing:-.03em;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{background:var(--bg);color:var(--fg);font:400 12.5px/1.6 var(--sans);letter-spacing:-.03em;-webkit-font-smoothing:antialiased;min-height:100vh;word-break:keep-all;overflow-wrap:break-word}
 /* drag-select = invert (same as e4e5) */
 ::selection{background:var(--fg);color:var(--bg)}
 ::-moz-selection{background:var(--fg);color:var(--bg)}
@@ -457,6 +457,16 @@ label.av{cursor:pointer}
 .lped .lpr .c{font:600 12px var(--sans)}
 .lped .lpr [contenteditable]{outline:1px dashed var(--line);min-width:20px}
 .lped .addb{margin-top:6px}
+
+/* NEXT line as a button + anniversary editor */
+.dm .nx{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-align:left;padding:0 2px;background:linear-gradient(var(--hl2),var(--hl2)) 0 0/0 100% no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1),color .15s}
+.dm .nx:hover{background-size:100% 100%}
+.rw.open .dm .nx{background:var(--fg);color:var(--bg)}.rw.open .dm .nx b{color:var(--bg)}
+.ap .in{margin-top:7px}
+.ddc.anc{flex-direction:column;align-items:stretch;gap:4px}
+.ddc.anc .k{font:600 9px var(--sans);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.anr{display:flex;gap:6px;align-items:center}
+.anr input[data-an=t]{width:150px}.anr input[data-an=d]{width:130px}
 </style></head>
 <body>
 <div class="eb" id="eb"><span id="ebm">EDIT MODE</span><button id="pv">PREVIEW</button><button id="sv">SAVE</button><button id="ex">EXIT</button><button id="lo">LOGOUT</button></div>
@@ -569,11 +579,24 @@ const photo=(p,label)=>{const u=getp(S,p),inner=u?`<img src="${esc(u)}" alt="" d
 const iso2dmy=i=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(i||'');return m?`${m[3]}.${m[2]}.${m[1]}`:''};
 const dmy2iso=t=>{const m=/^\s*(\d{1,2})[.\-\/\s](\d{1,2})[.\-\/\s](\d{4})\s*$/.exec(t||'');if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3],dt=new Date(y,mo-1,d);return dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d?`${y}-${pad(mo)}-${pad(d)}`:null};
 const unit=n=>n>=365&&n%365===0?(n/365)+(n/365===1?' year':' years'):n+(n===1?' day':' days');
+/* own anniversaries: S.dday.ann = [{t:label, d:'YYYY-MM-DD'} or {t:label, n:day-count}]; returns the upcoming ones (soonest first) and the day-count of the last passed one */
+const annList=(t,now)=>{const out=[];(S.dday.ann||[]).forEach(a=>{if(!a)return;let dt=null;
+ if(a.d&&/^\d{4}-\d{2}-\d{2}$/.test(a.d))dt=new Date(a.d+'T00:00:00');else if(+a.n>0){dt=new Date(t);dt.setDate(dt.getDate()+(+a.n))}
+ if(!dt||isNaN(dt))return;
+ const left=Math.round((dt-now)/864e5),k=Math.round((dt-t)/864e5),iso=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+ out.push({lab:String(a.t||'').trim()||(!a.d&&+a.n>0?unit(+a.n):iso2dmy(iso)),left,k,date:iso2dmy(iso)})});
+ return{up:out.filter(x=>x.left>=0).sort((x,y)=>x.left-y.left),prevK:Math.max(0,...out.filter(x=>x.left<0).map(x=>x.k))}};
 function dday(){
  const t=new Date((S.dday.date||'')+'T00:00:00');if(isNaN(t))return null;
  const now=new Date();now.setHours(0,0,0,0);const diff=Math.round((now-t)/864e5);
  if(S.dday.mode!=='until'){
   if(diff<0)return{n:-diff,sub:''};
+  {const A=annList(t,now);if(A.up.length){
+   const nx=A.up[0],pk=A.prevK,pct=nx.k>pk?Math.max(0,Math.min(100,Math.round((diff-pk)/(nx.k-pk)*100))):100;
+   const lab=`${T('dday.next','','span','NEXT')} <b>${esc(nx.lab)}</b>`;
+   const left=nx.left===0?'<span><b>TODAY</b></span>':`<span><b>${unit(nx.left)}</b> left</span>`;
+   const pop=live()?'':`<div class="lp ap"><div><div class="in">${A.up.slice(0,3).map(x=>`<div class="r"><span class="a">${esc(x.lab)}</span><span class="l"></span><span class="c">${x.date} · ${x.left===0?'TODAY':'D-'+x.left}</span></div>`).join('')}</div></div></div>`;
+   return{n:diff,pct,sub:`<div class="dm">${live()?`<span>${lab}</span>`:`<button type="button" class="nx" aria-expanded="false">${lab}</button>`}${left}</div>${pop}`}}}
   const n100=Math.ceil((diff+1)/100)*100,n365=Math.ceil((diff+1)/365)*365,next=Math.min(n100,n365),prev=Math.max(Math.floor(diff/100)*100,Math.floor(diff/365)*365);
   return{n:diff,pct:Math.round((diff-prev)/(next-prev)*100),sub:`<div class="dm"><span>${T('dday.next','','span','NEXT')} <b>${unit(next)}</b></span><span><b>${unit(next-diff)}</b> left</span></div>`}}
  return{n:Math.abs(diff),sub:''}}
@@ -716,7 +739,9 @@ function meFX(an){
  const a=i=>an?` a" style="--i:${i}`:'"';
  const d=dday();
  const dblock=d?`<div class="dd"><span class="fn" style="--p:${d.pct||0}%" aria-label="${d.n} days"><span class="hs">#</span>${d.n}</span></div>${d.sub}`:'<div class="v" style="color:var(--mut)">—</div>';
- const dctl=`<div class="ddc"><input type="text" inputmode="numeric" placeholder="DD.MM.YYYY" data-dd="date" value="${esc(iso2dmy(S.dday.date))}"><button type="button" data-a="ddmode">${S.dday.mode==='until'?'UNTIL':'SINCE'}</button></div>`;
+ const dctl=`<div class="ddc"><input type="text" inputmode="numeric" placeholder="DD.MM.YYYY" data-dd="date" value="${esc(iso2dmy(S.dday.date))}"><button type="button" data-a="ddmode">${S.dday.mode==='until'?'UNTIL':'SINCE'}</button></div>`
+ const AN=S.dday.ann||[];
+ const actl=`<div class="ddc anc"><span class="k">ANNIVERSARIES · date (DD.MM.YYYY) or day count (e.g. 500) · the soonest one becomes NEXT</span>${AN.map((x,i)=>`<div class="anr"><input type="text" data-an="t" data-i="${i}" placeholder="LABEL (optional)" value="${esc(x.t||'')}"><input type="text" data-an="d" data-i="${i}" placeholder="DD.MM.YYYY or 500" value="${esc(x.d?iso2dmy(x.d):(x.n?String(x.n):''))}"><button type="button" class="xb" data-a="rmann" data-i="${i}" aria-label="delete">×</button></div>`).join('')}<button type="button" class="addb" data-a="addann">+ ADD ANNIVERSARY</button></div>`;
  const mv=(k,i,n)=>live()?`<br><span class="ctls ctl"><button type="button" class="xb" data-a="mv${k}" data-i="${i}" data-d="-1" aria-label="move up"${i===0?' disabled':''}>↑</button><button type="button" class="xb" data-a="mv${k}" data-i="${i}" data-d="1" aria-label="move down"${i===n-1?' disabled':''}>↓</button><button type="button" class="xb" data-a="rm${k}" data-i="${i}" aria-label="delete">×</button></span>`:'';
  const fixLt=(h,r)=>{const L=(r.list||[]).filter(x=>x&&(x.a||x.c));return L.length?h:h.replace(/<button type="button" class="lt"[^>]*>([\s\S]*?)<\/button>/g,(m,t)=>t.replace(/<sup>[\s\S]*?<\/sup>/,''))};
  const aboutV=(r,i)=>live()?MDF(`about.${i}.v`,'v',true):`<div class="v md">${fixLt(mdr(r.v,true),r)}</div>`;
@@ -726,7 +751,7 @@ function meFX(an){
   return `<div class="lped"><span class="k">POPUP LIST · write {{text}} or {{text|13}} (own number) in the line above</span>${L.map((x,j)=>`<div class="lpr">${T(`about.${i}.list.${j}.a`,'a','span','AUTHOR')}${T(`about.${i}.list.${j}.c`,'c','span','characters')}<span class="ctls ctl"><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="-1"${j===0?' disabled':''}>↑</button><button type="button" class="xb" data-a="mvlist" data-i="${i}" data-j="${j}" data-d="1"${j===L.length-1?' disabled':''}>↓</button><button type="button" class="xb" data-a="rmlist" data-i="${i}" data-j="${j}">×</button></span></div>`).join('')}<button type="button" class="addb" data-a="addlist" data-i="${i}">+ ADD ROW</button></div>`};
  const about=S.about.map((r,i)=>`<div class="rw"><span class="n">${i+1}.${mv('about',i,S.about.length)}</span><div class="c"><span class="k"${live()?' contenteditable="true"':''} data-p="about.${i}.k">${esc(r.k)}</span>${aboutV(r,i)}${LP(r,i)}</div></div>`).join('');
  FXR={
-  fx_dday:(no,i,tl)=>`<div class="blk fx${a(i+1)}">${tl}<div class="bd"><span>${T('dday.label','','span','KGA')} #${esc(iso2dmy(S.dday.date))}</span></div><div class="rws"><div class="rw"><span class="n">1.</span><div class="c">${dblock}${dctl}</div></div></div></div>`,
+  fx_dday:(no,i,tl)=>`<div class="blk fx${a(i+1)}">${tl}<div class="bd"><span>${T('dday.label','','span','KGA')} #${esc(iso2dmy(S.dday.date))}</span></div><div class="rws"><div class="rw"><span class="n">1.</span><div class="c">${dblock}${dctl}${actl}</div></div></div></div>`,
   fx_about:(no,i,tl)=>aHide?`<button class="addb" data-a="showabout" style="margin:0 0 14px">+ RESTORE ABOUT BLOCK</button>`:`<div class="blk fx${a(i+1)}">${tl}<div class="bd">${bandTxt('bands.about','ABOUT')}</div><div class="rws">${about}</div><button class="addb" data-a="addabout">+ ADD ROW</button></div>`
  };
  }
@@ -881,6 +906,8 @@ app.addEventListener('click',e=>{
   else if(a==='addlist'){const r=S.about[i];(r.list=r.list||[]).push({a:'',c:''})}
   else if(a==='rmlist'){const r=S.about[i];r.list.splice(+b.dataset.j,1);if(!r.list.length)delete r.list}
   else if(a==='mvlist'){const L=S.about[i].list,j=+b.dataset.j,t=j+(+b.dataset.d);if(t>=0&&t<L.length)[L[j],L[t]]=[L[t],L[j]]}
+  else if(a==='addann'){(S.dday.ann=S.dday.ann||[]).push({t:'',d:''})}
+  else if(a==='rmann'){(S.dday.ann||[]).splice(i,1)}
   else if(a==='addspec')B.spec.push({k:'KEY',v:['','']});
   else if(a==='rmspec')B.spec.splice(i,1);
   else if(a==='addguide')B.guide.push({t:'Title',b:'Text'});
@@ -901,6 +928,10 @@ app.addEventListener('click',e=>{
  if(live())return;
  const rv=e.target.closest('[data-pin]');if(rv&&!e.target.closest('a'))rv.classList.toggle('pin');
 });
+/* ---- NEXT line: click opens the 3 nearest anniversaries ---- */
+app.addEventListener('click',e=>{const b=e.target.closest('.nx'),rw=b&&b.closest('.rw');
+ document.querySelectorAll('.rw.open').forEach(r=>{if(r.querySelector('.nx')&&r!==rw)r.classList.remove('open')});
+ if(b){rw.classList.toggle('open');b.setAttribute('aria-expanded',rw.classList.contains('open'))}});
 /* ---- popup list in ABOUT rows: hover opens only from the trigger (or the block), click pins ---- */
 {const st=new WeakMap(),canH=matchMedia('(hover:hover)').matches;
  const S_=rw=>{let s=st.get(rw);if(!s)st.set(rw,s={pin:false});return s};
@@ -934,6 +965,12 @@ app.addEventListener('submit',async e=>{
  await load();editing=true;paint();
 });
 app.addEventListener('change',async e=>{
+ const an=e.target.closest('input[data-an]');
+ if(an){const r=(S.dday.ann||[])[+an.dataset.i];if(r){const v=an.value.trim();
+  if(an.dataset.an==='t')r.t=v;
+  else if(!v){delete r.d;delete r.n}
+  else{const iso=dmy2iso(v);if(iso){r.d=iso;delete r.n}else if(/^\d+$/.test(v)&&+v>0){r.n=+v;delete r.d}else flash('Use DD.MM.YYYY or a day count')}}
+  paint();return}
  const dd=e.target.closest('input[data-dd]');
  if(dd){const iso=dmy2iso(dd.value);if(iso)S.dday.date=iso;else flash('Use DD.MM.YYYY');paint();return}
  const i=e.target.closest('input[data-up]');if(!i||!i.files[0])return;
